@@ -7,6 +7,14 @@ Working recipes for serving large models on hardware that wasn't the vendor's ta
 | Recipe | Target hardware | Ported from | Status |
 |---|---|---|---|
 | [`qwen4-35b-fp8-rtx-pro-6000/`](qwen4-35b-fp8-rtx-pro-6000/) | 1× NVIDIA RTX PRO 6000 Blackwell 96 GB (`sm_120`), Windows 11 / WSL2 | [MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark](https://github.com/MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark) (`sm_121`) | deployed as resident, benchmarked |
+| [`qwen38-27b-2x-dgx-spark-tp2/`](qwen38-27b-2x-dgx-spark-tp2/) | 2× NVIDIA DGX Spark (GB10, 200 GbE ConnectX-7 RoCEv2, TP=2) | [gsgun/Qwen3.8-27B-DGX-Spark-TensorFold](https://github.com/gsgun/Qwen3.8-27B-DGX-Spark-TensorFold) (own build) | production resident on c1+spark2, `boot92` |
+
+## Why these live here
+
+Both are cases where the vendor/upstream target and the hardware actually available differ, and the work was in closing that gap:
+
+- **`qwen4-35b-fp8-rtx-pro-6000`** — an `sm_121`-only recipe (DGX Spark) that had to be rebuilt for `sm_120` (RTX PRO 6000) and served from a Windows/WSL2 host whose Docker Desktop file sharing was dead. The porting patches are in the tree; the measured A/B against the previous resident is in `MEASURED/`.
+- **`qwen38-27b-2x-dgx-spark-tp2`** — a 27B model split across two Sparks over a direct RoCEv2 link: 8-bit affine weights, a hand-built fused W8A16 CUDA kernel, rank-replicated DFlash2 drafting (zero drafter collectives), and a 1M-token pooled FP8 KV cache with a 16 GiB pinned prefix store. Nine-engine patch stack, benchmark battery, and scorecards included.
 
 ## How these are produced
 
