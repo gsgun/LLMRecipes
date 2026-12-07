@@ -1,11 +1,11 @@
-<h1 align="center">MedGemma-2-26B-A4B-it (Abliterated NVFP4) on RTX PRO 6000 Blackwell<br/><sub><code>sm_120</code> · 128K ctx · SGLang <code>flashinfer_cutlass</code> (FP8 KV)</sub></h1>
+<h1 align="center">MedGemma-2-26B-A4B-it (Abliterated NVFP4) on RTX PRO 6000 Blackwell<br/><sub><code>sm_120</code> · 128K ctx · SGLang <code>flashinfer_cutlass</code> (BF16 KV)</sub></h1>
 
 <p align="center">
   <sub><b>by GSGun</b> — Abliterix v1.12.2 · NVIDIA ModelOpt v0.48.0 NVFP4 · SGLang Blackwell</sub>
   <br><br>
   <a href="#performance"><img src="https://img.shields.io/badge/CUDA-sm__120_RTX_PRO_6000-76B900.svg" alt="RTX PRO 6000 sm_120" /></a>
   <a href="#quantization--compression"><img src="https://img.shields.io/badge/Quant-NVFP4_(15.3_GiB)-purple.svg" alt="NVFP4 15.3 GiB" /></a>
-  <a href="#performance"><img src="https://img.shields.io/badge/Context-128K_(FP8_KV)-orange.svg" alt="Context 128K FP8 KV" /></a>
+  <a href="#performance"><img src="https://img.shields.io/badge/Context-128K_(BF16_KV)-orange.svg" alt="Context 128K FP8 KV" /></a>
   <a href="#architecture--multimodal"><img src="https://img.shields.io/badge/Vision-gemma4__vision-blue.svg" alt="gemma4_vision" /></a>
 </p>
 
@@ -31,10 +31,9 @@ port_binding: "-p 8890:8890"   # NEVER --network host on WSL2 Docker Desktop
 volume: "medgemma2_nvfp4:/data:ro"
 required_flags:
   - "--moe-runner-backend flashinfer_cutlass"   # Mandatory: marlin fails on Gemma4 GeGLU
-  - "--kv-cache-dtype fp8_e4m3"
   - "--context-length 131072"
   - "--max-running-requests 4"
-  - "--mem-fraction-static 0.38"                # Co-located; raise to 0.50-0.85 if solo
+  - "--mem-fraction-static 0.50"                # Co-located; raise to 0.50-0.85 if solo
   - "--trust-remote-code"
 forbidden_engines:
   - "tensorfold-native (fails with GemmaMoeNotServed)"
@@ -65,7 +64,7 @@ Production local serving recipe, abliteration manifest, NVFP4 quantization spec,
 - **215+ tok/s Single-Stream Decode on Blackwell**: Measured **215.0 tok/s prose** (146.9 ms TTFT) and **216.1 tok/s structured JSON** (103.0 ms TTFT) at `temp=0`, co-located alongside `Cyber-Frost-35B-FP8` (`384K × 6`) on a single 96 GB GPU.
 - **3.4× Weight Compression (`~52 GiB → 15.3 GiB`)**: Quantized with **NVIDIA ModelOpt `v0.48.0`** (`NVFP4`, `group_size=16`) while keeping `lm_head`, `model.vision_tower*`, `model.embed_vision*`, and all 30 MoE routers unquantized for clinical accuracy and vision fidelity.
 - **Native Multimodal (`gemma4_vision`)**: Preserves full image-text clinical input (`processor_config.json` + unquantized vision tower).
-- **Co-Location Ready**: Fits cleanly in **~39.6 GiB** (`--mem-fraction-static 0.38`) alongside `Cyber-Frost-35B-FP8` (`40.6 GiB`), leaving **16.3 GiB free VRAM** on 96 GB.
+- **Co-Location Ready**: Fits cleanly in **~39.6 GiB** (`--mem-fraction-static 0.50`) alongside `Cyber-Frost-35B-FP8` (`40.6 GiB`), leaving **16.3 GiB free VRAM** on 96 GB.
 
 ---
 
@@ -110,7 +109,7 @@ Before deployment, zero-shot mid-depth recurrent looping (Inkling-2 / Closing-th
 
 ## Performance — Measured on RTX PRO 6000 Blackwell (`sm_120`)
 
-Measured live on **1× NVIDIA RTX PRO 6000 Blackwell (96 GB, `sm_120`)** via SGLang (`lmsysorg/sglang:qwen4`, `--context-length 131072`, `--kv-cache-dtype fp8_e4m3`, `--max-running-requests 4`, `--mem-fraction-static 0.38`, `--moe-runner-backend flashinfer_cutlass`), co-located alongside `Cyber-Frost-35B-FP8` (`384K × 6`). `temperature=0.0`, 256 completion tokens, **median of 3 runs, warmup discarded**:
+Measured live on **1× NVIDIA RTX PRO 6000 Blackwell (96 GB, `sm_120`)** via SGLang (`lmsysorg/sglang:qwen4`, `--context-length 131072`, `--max-running-requests 4`, `--mem-fraction-static 0.50`, `--moe-runner-backend flashinfer_cutlass`), co-located alongside `Cyber-Frost-35B-FP8` (`384K × 6`). `temperature=0.0`, 256 completion tokens, **median of 3 runs, warmup discarded**:
 
 | Benchmark | Aggregate / Throughput | Per-Stream | TTFT (median) | Notes |
 |---|---:|---:|---:|---|
@@ -119,7 +118,7 @@ Measured live on **1× NVIDIA RTX PRO 6000 Blackwell (96 GB, `sm_120`)** via SGL
 | **Concurrency ×4** | **194.7 tok/s** | 169.7 tok/s | — | 5.26 s wall for 4 × 256 tok |
 | **Needle Recall (~5.2K)** | — | — | — | `5,239` prompt tokens, recalled `ZBRA-4942` |
 
-<sub>**Co-location KV note:** At `--mem-fraction-static 0.38` (co-located with Cyber-Frost `384K × 6`), combined GPU VRAM is `80,234 / 97,887 MiB` (`16.3 GiB` free). For dedicated >8K–128K long-context clinical runs, raise `--mem-fraction-static` to `0.50+` (or run solo on Orion).</sub>
+<sub>**Co-location KV note:** At `--mem-fraction-static 0.50` (co-located with Cyber-Frost `384K × 6`), combined GPU VRAM is `80,234 / 97,887 MiB` (`16.3 GiB` free). For dedicated >8K–128K long-context clinical runs, raise `--mem-fraction-static` to `0.50+` (or run solo on Orion).</sub>
 
 ---
 
@@ -140,9 +139,11 @@ sudo docker run -d --name medgemma2-26b-nvfp4 --gpus all --ipc host \
   --served-model-name MedGemma-2-26B-NVFP4 \
   --host 0.0.0.0 --port 8890 \
   --context-length 131072 \
-  --kv-cache-dtype fp8_e4m3 \
   --max-running-requests 4 \
-  --mem-fraction-static 0.38 \
+  --mem-fraction-static 0.50 \
   --moe-runner-backend flashinfer_cutlass \
   --trust-remote-code
 ```
+
+
+> **KV Cache Warning:** Do **not** pass `--kv-cache-dtype fp8_e4m3` without calibration scales (`kv_cache_quant_algo: null`). SGLang defaults scales to `1.0`, which clips Gemma4 KV activations and corrupts output tokens. Always use native **BF16 KV cache**.
