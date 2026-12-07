@@ -19,6 +19,7 @@ Any autonomous agent deploying this recipe should follow this exact contract:
 
 ```yaml
 model_id: MedGemma-2-26B-NVFP4
+hf_repo: gsgun/medgemma-2-26B-A4B-it-abliterated-NVFP4
 architecture: Gemma4ForConditionalGeneration
 vision_enabled: true
 quantization: NVFP4 (ModelOpt v0.48.0, group_size=16, 15.3 GiB)
@@ -45,7 +46,8 @@ smoke_gate: "POST http://<host>:8890/v1/chat/completions (model=MedGemma-2-26B-N
 1. **Stage weights** into named Docker volume `medgemma2_nvfp4` (from Hugging Face or local cache via tar-over-stdin on WSL2):
    ```bash
    sudo docker volume create medgemma2_nvfp4
-   tar -C /path/to/medgemma-2-26B-A4B-it-abliterated-NVFP4 -cf - . | \
+   huggingface-cli download gsgun/medgemma-2-26B-A4B-it-abliterated-NVFP4 --local-dir ./medgemma2-nvfp4
+   tar -C ./medgemma2-nvfp4 -cf - . | \
      sudo docker run --rm -i -v medgemma2_nvfp4:/data alpine tar -C /data -xf -
    ```
 2. **Launch container** using the exact `docker run` command under [Launch Command](#launch-command-wsl2-docker-desktop).
