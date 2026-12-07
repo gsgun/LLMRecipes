@@ -87,7 +87,12 @@ The upstream tables below (DGX Spark `sm_121`, 512K context, 16 streams, DFlash2
 
 ---
 
----|---|---|
+## Quality & Verification
+
+Every optimization wave is gated on executable correctness, long-context recall, host unit tests, and PTXAS register/spill audits:
+
+| Verification Suite | Result | Details |
+|---|---|---|
 | [`scripts/quality_check.py`](scripts/quality_check.py) | **7 / 7 PASS** | Executable coding, math, and reasoning checks (`88–98 tok/s`) |
 | [`scripts/hard_quality_eval.py`](scripts/hard_quality_eval.py) | **19 / 21** *(20 / 21 semantic)* | Hard math, 5 executable Python algorithms, logic, JSON/SQL constraints, 8K 3-needle recall, `temp=0.6` prose (`dist2=0.957`, `dist3=0.995`) |
 | **Long-Context Needle Recall** | **100% PASS** | Exact recall at `4.3K`, `18.5K`, `68.1K`, `82.9K`, and `127.1K` tokens |
