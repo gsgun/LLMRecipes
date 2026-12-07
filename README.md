@@ -7,6 +7,7 @@ Working recipes for serving large models on hardware that wasn't the vendor's ta
 | Recipe | Target hardware | Ported from | Status |
 |---|---|---|---|
 | [`qwen4-35b-fp8-rtx-pro-6000/`](qwen4-35b-fp8-rtx-pro-6000/) | 1× NVIDIA RTX PRO 6000 Blackwell 96 GB (`sm_120`), Windows 11 / WSL2 | [MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark](https://github.com/MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark) (`sm_121`) | deployed as resident, benchmarked |
+| [`medgemma2-26b-lowkl-nvfp4-rtx-pro-6000/`](medgemma2-26b-lowkl-nvfp4-rtx-pro-6000/) | 1× NVIDIA RTX PRO 6000 Blackwell 96 GB (`sm_120`), Windows 11 / WSL2 | `google/medgemma-2-26B-A4B-it` (HAI-DEF), rebuilt post-abliteration | deployed as resident, clinical gate 3/3 |
 | [`qwen38-27b-2x-dgx-spark-tp2/`](qwen38-27b-2x-dgx-spark-tp2/) | 2× NVIDIA DGX Spark (GB10, 200 GbE ConnectX-7 RoCEv2, TP=2) | [gsgun/Qwen3.8-27B-DGX-Spark-TensorFold](https://github.com/gsgun/Qwen3.8-27B-DGX-Spark-TensorFold) (own build) | production resident on c1+spark2, `boot92` |
 
 ## Why these live here

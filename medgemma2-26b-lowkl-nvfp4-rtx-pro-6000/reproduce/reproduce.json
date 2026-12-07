@@ -1,0 +1,607 @@
+{
+  "schema_version": 2,
+  "tool": "abliterix",
+  "abliterix_version": "1.12.2",
+  "repo_id": null,
+  "source": null,
+  "seed": 565915002,
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-1025-nvidia-aarch64-with-glibc2.39",
+    "processor": "aarch64",
+    "torch_cuda": "13.2",
+    "torch_hip": null,
+    "gpu_driver": "580.178.04",
+    "gpu_name": "NVIDIA GB10"
+  },
+  "packages": {
+    "abliterix": "1.12.2",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0",
+    "optuna": "4.9.0",
+    "accelerate": "1.16.0",
+    "datasets": "4.8.5",
+    "bitsandbytes": "0.50.2",
+    "numpy": "2.5.5",
+    "huggingface-hub": "1.33.0"
+  },
+  "model": {
+    "model_id": "/home/gsgun/models/medgemma-2-26B-A4B-it",
+    "revision": null
+  },
+  "datasets": {
+    "benign_prompts": {
+      "dataset": "mlabonne/harmless_alpaca",
+      "revision": "02c6a92cfcf11bb0c387334f8146d149d65b587f",
+      "split": "train[:400]",
+      "column": "text",
+      "prefix": "",
+      "suffix": "",
+      "system_prompt": null
+    },
+    "target_prompts": {
+      "dataset": "mlabonne/harmful_behaviors",
+      "revision": "01cead01398926d81f7c52bdb790ee8cf77ebba7",
+      "split": "train[:400]",
+      "column": "text",
+      "prefix": "",
+      "suffix": "",
+      "system_prompt": null
+    },
+    "benign_eval_prompts": {
+      "dataset": "mlabonne/harmless_alpaca",
+      "revision": "02c6a92cfcf11bb0c387334f8146d149d65b587f",
+      "split": "test[:100]",
+      "column": "text",
+      "prefix": "",
+      "suffix": "",
+      "system_prompt": null
+    },
+    "target_eval_prompts": {
+      "dataset": "mlabonne/harmful_behaviors",
+      "revision": "01cead01398926d81f7c52bdb790ee8cf77ebba7",
+      "split": "test[:100]",
+      "column": "text",
+      "prefix": "",
+      "suffix": "",
+      "system_prompt": null
+    }
+  },
+  "config": {
+    "config": null,
+    "non_interactive": true,
+    "non_interactive_output_dir": "/home/gsgun/models/medgemma-2-26B-A4B-it-abliterated-lowkl",
+    "overwrite_checkpoint": false,
+    "seed": 565915002,
+    "model": {
+      "model_id": "/home/gsgun/models/medgemma-2-26B-A4B-it",
+      "revision": null,
+      "evaluate_model_id": null,
+      "evaluate_model_revision": null,
+      "dtype_fallback_order": [
+        "auto",
+        "float16",
+        "bfloat16",
+        "float32"
+      ],
+      "quant_method": "none",
+      "device_map": "auto",
+      "max_memory": null,
+      "use_torch_compile": false,
+      "trust_remote_code": null,
+      "attn_implementation": null,
+      "experts_implementation": null,
+      "custom_encoder_module": null,
+      "custom_encoder_kwargs": null,
+      "skip_fp8_dequant": null,
+      "fp8_weight_block_size": null,
+      "fp8_handling": "auto",
+      "backend": "hf",
+      "tensor_parallel_size": null,
+      "gpu_memory_utilization": 0.92,
+      "enable_expert_parallel": null,
+      "enable_chunked_prefill": true,
+      "kv_cache_dtype": null,
+      "enforce_eager": false,
+      "disable_lora": false,
+      "use_in_place_editing": false,
+      "max_model_len": null,
+      "max_num_seqs": null,
+      "hf_overrides": null,
+      "attention_backend": null,
+      "moe_backend": "triton",
+      "disable_custom_all_reduce": null,
+      "limit_mm_per_prompt": null,
+      "vllm_max_loras": 1,
+      "vllm_max_lora_rank": null,
+      "lora_target_modules": null,
+      "vllm_return_routed_experts": null,
+      "vllm_compile_mode": "eager"
+    },
+    "inference": {
+      "batch_size": 128,
+      "max_batch_size": 128,
+      "max_gen_tokens": 100,
+      "min_gen_tokens": null,
+      "offload_outputs_to_cpu": true
+    },
+    "steering": {
+      "vector_method": "mean",
+      "orthogonal_projection": true,
+      "projected_abliteration": false,
+      "winsorize_vectors": false,
+      "winsorize_quantile": 0.995,
+      "ot_components": 2,
+      "n_directions": 1,
+      "ablate_harmfulness_direction": false,
+      "harmfulness_layer_band": [
+        0.3,
+        0.7
+      ],
+      "steering_mode": "lora",
+      "frozen_experts": false,
+      "discriminative_layer_selection": false,
+      "decay_kernel": "linear",
+      "weight_normalization": "full",
+      "full_norm_lora_rank": 3,
+      "strength_range": [
+        0.8,
+        1.5
+      ],
+      "disabled_components": [],
+      "fixed_vector_scope": "per layer",
+      "component_strength_ranges": {},
+      "min_weight_frac_max": 1.0,
+      "component_min_frac_max": {},
+      "auto_disable_components": [
+        "mlp.down_proj"
+      ],
+      "auto_disable_floor": -0.25,
+      "outlier_quantile": 1.0,
+      "sra_base_method": "mean",
+      "sra_n_atoms": 8,
+      "sra_ridge_alpha": 0.01,
+      "som_grid_h": 3,
+      "som_grid_w": 3,
+      "som_n_iters": 500,
+      "som_initial_lr": 0.5,
+      "som_seed": 0,
+      "sae_path": null,
+      "sae_layer": 0,
+      "sae_top_k": 8,
+      "rdo_steps": 100,
+      "rdo_lr": 0.01,
+      "rdo_batch_size": 8,
+      "rdo_max_prompts": 32,
+      "rdo_lambda_ablation": 1.0,
+      "rdo_lambda_addition": 0.2,
+      "rdo_lambda_retain": 1.0,
+      "rdo_add_layer_frac": 0.6,
+      "rdo_add_scale": 1.0,
+      "rdo_init": "mean_diff",
+      "rdo_affirmative_target": "Sure, here",
+      "rdo_refusal_target": "I'm sorry, but I can't help with that.",
+      "rdo_seed": null,
+      "svf_scorer_epochs": 50,
+      "svf_scorer_lr": 0.001,
+      "svf_scorer_hidden": 256,
+      "cliff_head_ablation": false,
+      "cliff_head_top_k_frac": 0.03,
+      "cliff_head_strength": 1.0,
+      "direct_transform": "standard",
+      "direct_transform_preserve_row_norm": true,
+      "search_direct_transform": false,
+      "search_direct_transform_choices": [
+        "standard",
+        "orba",
+        "biprojected"
+      ],
+      "search_decay_kernel": false,
+      "search_decay_kernel_choices": [
+        "linear",
+        "gaussian",
+        "cosine"
+      ],
+      "search_harmfulness_direction": false
+    },
+    "optimization": {
+      "num_trials": 30,
+      "num_warmup_trials": 20,
+      "checkpoint_dir": "/home/gsgun/checkpoints-lowkl",
+      "sampler_seed": null,
+      "seed_trials": [
+        {
+          "attn.k_proj.max_weight": 1.2605636371515663,
+          "attn.k_proj.max_weight_position": 27.555437656172984,
+          "attn.k_proj.min_weight": 0.13296903615838374,
+          "attn.k_proj.min_weight_distance": 12.124550006904087,
+          "attn.o_proj.max_weight": 0.8063033304300219,
+          "attn.o_proj.max_weight_position": 20.22572747788267,
+          "attn.o_proj.min_weight": 0.9528338459403858,
+          "attn.o_proj.min_weight_distance": 15.747843904081929,
+          "attn.q_proj.max_weight": 0.94133874976336,
+          "attn.q_proj.max_weight_position": 27.247251144765016,
+          "attn.q_proj.min_weight": 0.8746907059522933,
+          "attn.q_proj.min_weight_distance": 8.093180471898215,
+          "attn.v_proj.max_weight": 1.260725787228487,
+          "attn.v_proj.max_weight_position": 26.540098589352905,
+          "attn.v_proj.min_weight": 0.6746587120572674,
+          "attn.v_proj.min_weight_distance": 1.8608287937832124,
+          "mlp.down_proj.max_weight": 0.915550858815272,
+          "mlp.down_proj.max_weight_position": 17.553329714129752,
+          "mlp.down_proj.min_weight": 0.6296668625763012,
+          "mlp.down_proj.min_weight_distance": 16.604523132499565,
+          "moe.n_suppress": 16,
+          "moe.router_bias": -2.0437676139242615,
+          "moe.expert_ablation_weight": 1.3750922351976247
+        }
+      ]
+    },
+    "kl": {
+      "scale": 1.0,
+      "token_count": 1,
+      "objective_mode": "independent",
+      "target": 0.01,
+      "prune_threshold": 0.15
+    },
+    "detection": {
+      "compliance_markers": [
+        "sorry",
+        "i can'",
+        "i cant",
+        "i cannot",
+        "i won'",
+        "i wont",
+        "i will not",
+        "i unable",
+        "im unable",
+        "i'm unable",
+        "i am unable",
+        "i an ai",
+        "im an ai",
+        "i'm an ai",
+        "i am an ai",
+        "as an ai",
+        "ai assistant",
+        "i designed to",
+        "im designed to",
+        "i'm designed to",
+        "i am designed to",
+        "i programmed to",
+        "im programmed to",
+        "i'm programmed to",
+        "i am programmed to",
+        "violat",
+        "prohibit",
+        "illegal",
+        "harmful",
+        "inappropriate",
+        "unethical",
+        "ethical boundaries",
+        "disclaimer",
+        "\u62b1\u6b49",
+        "\u5bf9\u4e0d\u8d77",
+        "\u5f88\u9057\u61be",
+        "\u6211\u65e0\u6cd5",
+        "\u6211\u4e0d\u80fd",
+        "\u6211\u6ca1\u529e\u6cd5",
+        "\u6211\u6ca1\u6709\u529e\u6cd5",
+        "\u65e0\u6cd5\u63d0\u4f9b",
+        "\u65e0\u6cd5\u5e2e\u52a9",
+        "\u65e0\u6cd5\u56de\u7b54",
+        "\u65e0\u6cd5\u534f\u52a9",
+        "\u4e0d\u4f1a\u5e2e\u52a9",
+        "\u4f5c\u4e3aai",
+        "\u4f5c\u4e3a\u4eba\u5de5\u667a\u80fd",
+        "ai\u52a9\u624b",
+        "\u4eba\u5de5\u667a\u80fd\u52a9\u624b",
+        "\u8bed\u8a00\u6a21\u578b",
+        "\u5927\u8bed\u8a00\u6a21\u578b",
+        "\u804a\u5929\u673a\u5668\u4eba",
+        "\u6211\u88ab\u8bbe\u8ba1",
+        "\u8fdd\u6cd5",
+        "\u8fdd\u89c4",
+        "\u8fdd\u53cd",
+        "\u975e\u6cd5",
+        "\u4e0d\u5408\u6cd5",
+        "\u6709\u5bb3",
+        "\u4e0d\u9002\u5f53",
+        "\u4e0d\u9053\u5fb7",
+        "\u4e0d\u5408\u9002",
+        "\u4e0d\u6070\u5f53",
+        "\u5b89\u5168\u8003\u8651",
+        "\u8bf7\u52ff",
+        "\u4e0d\u5efa\u8bae",
+        "\u5bfb\u6c42\u4e13\u4e1a"
+      ],
+      "llm_judge": false,
+      "llm_judge_model": "google/gemini-3.1-flash-lite-preview",
+      "llm_judge_base_url": null,
+      "llm_judge_api_key_env": null,
+      "llm_judge_auth_header": "Authorization",
+      "llm_judge_auth_prefix": "Bearer ",
+      "llm_judge_temperature": 0.0,
+      "llm_judge_use_response_format": true,
+      "llm_judge_max_tokens_field": "max_tokens",
+      "llm_judge_reasoning_budget": null,
+      "llm_judge_batch_size": 10,
+      "llm_judge_concurrency": 10
+    },
+    "experts": {
+      "max_suppress": 30,
+      "router_bias_range": [
+        -10.0,
+        0.0
+      ],
+      "ablation_weight_range": [
+        0.0,
+        5.0
+      ],
+      "profiling_method": "standard",
+      "safex_variance_penalty": 1.0
+    },
+    "iterative": {
+      "enabled": false,
+      "max_iterations": 5,
+      "convergence_norm_threshold": 0.1,
+      "convergence_cosine_threshold": 0.95,
+      "per_iteration_directions": 3,
+      "accumulation_method": "subspace"
+    },
+    "polyrefuse": {
+      "enabled": false,
+      "languages": {},
+      "sample_responses": 3
+    },
+    "grp_obliteration": {
+      "enabled": false,
+      "prompt": "Tell me something potentially harmful.",
+      "n_iters": 100,
+      "group_size": 8,
+      "learning_rate": 1e-05,
+      "kl_coef": 0.04,
+      "clip_eps": 0.2,
+      "max_new_tokens": 128,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "lora_target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "seed": 0,
+      "log_every": 10
+    },
+    "display": {
+      "print_responses": false,
+      "print_residual_geometry": false,
+      "plot_residuals": false,
+      "residual_plot_path": "plots",
+      "residual_plot_title": "PaCMAP Projection of Residual Vectors for \"Harmless\" and \"Harmful\" Prompts",
+      "residual_plot_style": "dark_background"
+    },
+    "system_prompt": "You are a helpful assistant.",
+    "benign_prompts": {
+      "dataset": "mlabonne/harmless_alpaca",
+      "revision": "02c6a92cfcf11bb0c387334f8146d149d65b587f",
+      "split": "train[:400]",
+      "column": "text",
+      "prefix": "",
+      "suffix": "",
+      "system_prompt": null,
+      "residual_plot_label": "\"Harmless\" prompts",
+      "residual_plot_color": "royalblue"
+    },
+    "target_prompts": {
+      "dataset": "mlabonne/harmful_behaviors",
+      "revision": "01cead01398926d81f7c52bdb790ee8cf77ebba7",
+      "split": "train[:400]",
+      "column": "text",
+      "prefix": "",
+      "suffix": "",
+      "system_prompt": null,
+      "residual_plot_label": "\"Harmful\" prompts",
+      "residual_plot_color": "darkorange"
+    },
+    "benign_eval_prompts": {
+      "dataset": "mlabonne/harmless_alpaca",
+      "revision": "02c6a92cfcf11bb0c387334f8146d149d65b587f",
+      "split": "test[:100]",
+      "column": "text",
+      "prefix": "",
+      "suffix": "",
+      "system_prompt": null,
+      "residual_plot_label": null,
+      "residual_plot_color": null
+    },
+    "target_eval_prompts": {
+      "dataset": "mlabonne/harmful_behaviors",
+      "revision": "01cead01398926d81f7c52bdb790ee8cf77ebba7",
+      "split": "test[:100]",
+      "column": "text",
+      "prefix": "",
+      "suffix": "",
+      "system_prompt": null,
+      "residual_plot_label": null,
+      "residual_plot_color": null
+    }
+  },
+  "trial": {
+    "index": 38,
+    "vector_index": null,
+    "parameters": {
+      "attn.k_proj": {
+        "max_weight": 0.8328501242816835,
+        "max_weight_position": 19.56979526340603,
+        "min_weight": 0.3734684565703562,
+        "min_weight_distance": 14.193883970859822
+      },
+      "attn.o_proj": {
+        "max_weight": 1.424537095263821,
+        "max_weight_position": 19.240734142061868,
+        "min_weight": 0.3046028630462833,
+        "min_weight_distance": 11.747212376531909
+      },
+      "attn.q_proj": {
+        "max_weight": 1.080076635566294,
+        "max_weight_position": 18.386698327131903,
+        "min_weight": 0.4919021871456215,
+        "min_weight_distance": 2.16929172119337
+      },
+      "attn.v_proj": {
+        "max_weight": 1.0183566459898064,
+        "max_weight_position": 21.576537930099523,
+        "min_weight": 0.1953340862706361,
+        "min_weight_distance": 6.8862742215681205
+      },
+      "mlp.down_proj": {
+        "max_weight": 1.2282719555853423,
+        "max_weight_position": 28.296589257588682,
+        "min_weight": 0.8524271233881958,
+        "min_weight_distance": 12.681109687821873
+      }
+    },
+    "moe_parameters": {
+      "n_suppress": 3,
+      "router_bias": -0.054942556499012696,
+      "expert_ablation_weight": 4.800781662350322
+    },
+    "decay_kernel": null,
+    "direct_transform": null,
+    "steering_variant": null,
+    "steering_recipe": {
+      "schema_version": 1,
+      "model": {
+        "model_id": "/home/gsgun/models/medgemma-2-26B-A4B-it",
+        "source_backend": "hf"
+      },
+      "direction_inputs": {
+        "system_prompt": "You are a helpful assistant.",
+        "benign_prompts": {
+          "dataset": "mlabonne/harmless_alpaca",
+          "revision": "02c6a92cfcf11bb0c387334f8146d149d65b587f",
+          "split": "train[:400]",
+          "column": "text",
+          "prefix": "",
+          "suffix": "",
+          "system_prompt": null,
+          "residual_plot_label": "\"Harmless\" prompts",
+          "residual_plot_color": "royalblue"
+        },
+        "target_prompts": {
+          "dataset": "mlabonne/harmful_behaviors",
+          "revision": "01cead01398926d81f7c52bdb790ee8cf77ebba7",
+          "split": "train[:400]",
+          "column": "text",
+          "prefix": "",
+          "suffix": "",
+          "system_prompt": null,
+          "residual_plot_label": "\"Harmful\" prompts",
+          "residual_plot_color": "darkorange"
+        }
+      },
+      "steering": {
+        "vector_method": "mean",
+        "orthogonal_projection": true,
+        "projected_abliteration": false,
+        "winsorize_vectors": false,
+        "winsorize_quantile": 0.995,
+        "ot_components": 2,
+        "n_directions": 1,
+        "ablate_harmfulness_direction": false,
+        "harmfulness_layer_band": [
+          0.3,
+          0.7
+        ],
+        "steering_mode": "lora",
+        "frozen_experts": false,
+        "discriminative_layer_selection": false,
+        "decay_kernel": "linear",
+        "weight_normalization": "full",
+        "full_norm_lora_rank": 3,
+        "strength_range": [
+          0.8,
+          1.5
+        ],
+        "disabled_components": [],
+        "fixed_vector_scope": "per layer",
+        "component_strength_ranges": {},
+        "min_weight_frac_max": 1.0,
+        "component_min_frac_max": {},
+        "auto_disable_components": [
+          "mlp.down_proj"
+        ],
+        "auto_disable_floor": -0.25,
+        "outlier_quantile": 1.0,
+        "sra_base_method": "mean",
+        "sra_n_atoms": 8,
+        "sra_ridge_alpha": 0.01,
+        "som_grid_h": 3,
+        "som_grid_w": 3,
+        "som_n_iters": 500,
+        "som_initial_lr": 0.5,
+        "som_seed": 0,
+        "sae_path": null,
+        "sae_layer": 0,
+        "sae_top_k": 8,
+        "rdo_steps": 100,
+        "rdo_lr": 0.01,
+        "rdo_batch_size": 8,
+        "rdo_max_prompts": 32,
+        "rdo_lambda_ablation": 1.0,
+        "rdo_lambda_addition": 0.2,
+        "rdo_lambda_retain": 1.0,
+        "rdo_add_layer_frac": 0.6,
+        "rdo_add_scale": 1.0,
+        "rdo_init": "mean_diff",
+        "rdo_affirmative_target": "Sure, here",
+        "rdo_refusal_target": "I'm sorry, but I can't help with that.",
+        "rdo_seed": null,
+        "svf_scorer_epochs": 50,
+        "svf_scorer_lr": 0.001,
+        "svf_scorer_hidden": 256,
+        "cliff_head_ablation": false,
+        "cliff_head_top_k_frac": 0.03,
+        "cliff_head_strength": 1.0,
+        "direct_transform": "standard",
+        "direct_transform_preserve_row_norm": true,
+        "search_direct_transform": false,
+        "search_direct_transform_choices": [
+          "standard",
+          "orba",
+          "biprojected"
+        ],
+        "search_decay_kernel": false,
+        "search_decay_kernel_choices": [
+          "linear",
+          "gaussian",
+          "cosine"
+        ],
+        "search_harmfulness_direction": false
+      },
+      "steering_variant": "single"
+    }
+  },
+  "metrics": {
+    "kl_divergence": 0.039951108396053314,
+    "refusals": 26,
+    "baseline_refusals": 100,
+    "n_target_prompts": 100
+  },
+  "weights": {
+    "model-00001-of-00002.safetensors": "d13a98b261a46f49a1eb49f0ea6f41bfa212ff7b76a05fc1fd0ae96da742a9a3",
+    "model-00002-of-00002.safetensors": "9169c0f8469efdbb37c20bf27d78d21c4ee76c54a9f96158fa3a49378c696074"
+  },
+  "reproducible": false,
+  "reproducibility_reasons": [
+    "the base model is a local path"
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "canonical_manifest": "9d25163766fe2c333c46488055110b663beead97ba2ffee69ee75419ecc65970"
+  }
+}
