@@ -9,6 +9,51 @@
   <a href="#architecture--multimodal"><img src="https://img.shields.io/badge/Vision-gemma4__vision-blue.svg" alt="gemma4_vision" /></a>
 </p>
 
+<p align="center">
+  <img src=".github/banner.webp" alt="MedGemma-2-26B-A4B-it Abliterated NVFP4 on RTX PRO 6000 Blackwell (sm_120) — SGLang, by GSGun" width="100%" />
+</p>
+
+## Agent Deployment Contract (Zero-Shot Machine-Readable)
+
+Any autonomous agent deploying this recipe should follow this exact contract:
+
+```yaml
+model_id: MedGemma-2-26B-NVFP4
+architecture: Gemma4ForConditionalGeneration
+vision_enabled: true
+quantization: NVFP4 (ModelOpt v0.48.0, group_size=16, 15.3 GiB)
+engine: sglang
+docker_image: lmsysorg/sglang:qwen4
+host_gpu: NVIDIA RTX PRO 6000 Blackwell (96 GB, sm_120)
+port: 8890
+port_binding: "-p 8890:8890"   # NEVER --network host on WSL2 Docker Desktop
+volume: "medgemma2_nvfp4:/data:ro"
+required_flags:
+  - "--moe-runner-backend flashinfer_cutlass"   # Mandatory: marlin fails on Gemma4 GeGLU
+  - "--kv-cache-dtype fp8_e4m3"
+  - "--context-length 131072"
+  - "--max-running-requests 4"
+  - "--mem-fraction-static 0.38"                # Co-located; raise to 0.50-0.85 if solo
+  - "--trust-remote-code"
+forbidden_engines:
+  - "tensorfold-native (fails with GemmaMoeNotServed)"
+health_gate: "GET http://<host>:8890/health -> HTTP 200 (allow ~180s cold boot)"
+smoke_gate: "POST http://<host>:8890/v1/chat/completions (model=MedGemma-2-26B-NVFP4, max_tokens=32) -> non-empty content"
+```
+
+### Agent 4-Step Runbook
+1. **Stage weights** into named Docker volume `medgemma2_nvfp4` (from Hugging Face or local cache via tar-over-stdin on WSL2):
+   ```bash
+   sudo docker volume create medgemma2_nvfp4
+   tar -C /path/to/medgemma-2-26B-A4B-it-abliterated-NVFP4 -cf - . | \
+     sudo docker run --rm -i -v medgemma2_nvfp4:/data alpine tar -C /data -xf -
+   ```
+2. **Launch container** using the exact `docker run` command under [Launch Command](#launch-command-wsl2-docker-desktop).
+3. **Wait for health** (`RestartCount == 0` and `GET /health == 200`, ~180s).
+4. **Verify smoke chat** (`POST /v1/chat/completions` returns HTTP 200 with non-empty `choices[0].message.content`).
+
+---
+
 Production local serving recipe, abliteration manifest, NVFP4 quantization spec, zero-shot looping failure record, and measured benchmark battery for **`medgemma-2-26B-A4B-it-abliterated-NVFP4`** (`Gemma4ForConditionalGeneration`, 26B total / 4B active MoE, 30 layers, multimodal `gemma4_vision`) on **NVIDIA RTX PRO 6000 Blackwell Workstation (96 GB, `sm_120`)** under Windows 11 / WSL2 Docker Desktop.
 
 ---
