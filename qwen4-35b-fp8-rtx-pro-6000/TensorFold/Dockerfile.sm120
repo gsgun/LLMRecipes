@@ -1,0 +1,3 @@
+FROM tensorfold:source
+COPY zig-out/native/bin/tensorfold-native /opt/tensorfold/native/bin/tensorfold-native
+COPY zig-out/native/bin/tensorfold-native /opt/tensorfold/bin/tensorfold-native

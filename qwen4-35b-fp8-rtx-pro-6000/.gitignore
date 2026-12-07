@@ -1,0 +1,20 @@
+# Local runtime state & logs
+.env
+.state/
+logs/
+**/__pycache__/
+*.pyc
+
+# Internal optimization plans, prompts, reports, handoffs & loop scripts
+HANDOFF*.md
+handoff_v*.md
+OPTIMIZATION_PLAN.md
+RTX_PRO_6000_PROMPT.md
+docs/
+scripts/opt_*.sh
+
+# TensorFold build caches & compiled outputs
+TensorFold/.zig-cache/
+TensorFold/.zig-global-cache/
+TensorFold/zig-out/
+TensorFold/.dockerignore.bak
