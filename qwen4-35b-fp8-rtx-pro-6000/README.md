@@ -1,16 +1,11 @@
-<h1 align="center">Qwen4-35B-A3B FP8 for DGX Spark (Looped opt-in)</h1>
+<h1 align="center">Cyber-Frost-35B-FP8 on RTX PRO 6000 Blackwell<br/><sub><code>sm_120</code> · 262K ctx · TensorFold (Looped opt-in)</sub></h1>
 
 <p align="center">
-  <sub>by <a href="https://x.com/MiaAI_lab">Mia's AI Lab</a></sub>
-  <br>
-  <sub><b>Recipe v1.1</b> · 2026-12-06</sub>
-  <br><br>
-  <a href="https://github.com/sponsors/MiaAI-Lab" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:0 8px;vertical-align:middle;"><img src="https://img.shields.io/badge/Sponsor%20me%20on%20GitHub-181717?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor me on GitHub" height="28" style="height:28px;width:auto;vertical-align:middle;border:0;" /></a>
-  <a href="https://x.com/MiaAI_lab" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:0 8px;vertical-align:middle;"><img src="https://img.shields.io/badge/Follow%20me%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow Mia on X" height="28" style="height:28px;width:auto;vertical-align:middle;border:0;" /></a>
+  <sub><b>by GSGun</b> — modified from Mia's AI Lab DGX Spark recipe (Apache-2.0)</sub>
   <br><br>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0" /></a>
-  <a href="#key-optimizations"><img src="https://img.shields.io/badge/CUDA-13.0_%7C_DGX_Spark_(sm__121)-76B900.svg" alt="CUDA 13.0 DGX Spark sm_121" /></a>
-  <a href="#performance"><img src="https://img.shields.io/badge/Context-512K_Default_%7C_1M_Max_(FP8_KV)-orange.svg" alt="Context 512K Default | 1M Max" /></a>
+  <a href="#performance"><img src="https://img.shields.io/badge/CUDA-sm__120_RTX_PRO_6000-76B900.svg" alt="RTX PRO 6000 sm_120" /></a>
+  <a href="#performance"><img src="https://img.shields.io/badge/Context-262K_(FP8_KV)-orange.svg" alt="Context 262K FP8 KV" /></a>
 </p>
 
 <p align="center">
