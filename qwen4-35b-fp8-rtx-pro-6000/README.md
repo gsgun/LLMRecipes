@@ -34,51 +34,60 @@ High-performance local serving, custom Blackwell CUDA kernels, DFlash2 speculati
 
 ---
 
-## Performance
+## Performance — measured on this build's target (RTX PRO 6000 Blackwell, `sm_120`)
 
-Measured on **1× NVIDIA DGX Spark (GB10 `sm_121`)** via SparkDash — `Qwen4-35B-FP8`, 512K context, FP8 KV cache, `temperature=0.7`, `top_k=20`, thinking on.
+Measured on **1× NVIDIA RTX PRO 6000 Blackwell Workstation (96 GB, `sm_120`)** — `Cyber-Frost-35B-FP8`, 262,144-token context, FP8 KV cache, `parallel=7`, built-in MTP drafter (59.7% acceptance, 2.36 tok/round), `temperature=0`, thinking off, **median of 3 runs per cell, warmup discarded**. Decode cells are steady-state (warm prefix cache); treat them as best-case single-node numbers.
 
-### Decode Throughput — Prose (`MTP` vs. Opt-In `DFlash2`)
+The upstream tables below (DGX Spark `sm_121`, 512K context, 16 streams, DFlash2, `temp=0.7`) are retained for reference — the two setups differ in GPU, precision path, drafter and sampling, so numbers are **not** comparable head-to-head.
 
-| Concurrency | MTP Agg (/ Stream) | MTP TTFT | DFlash2 Agg (/ Stream) | DFlash2 TTFT |
-|---|---:|---:|---:|---:|
-| **×1** | 70.9 tok/s *(70.9/str)* | 83 ms | **79.4 tok/s** *(79.4/str)* | 93 ms |
-| **×2** | **107.8 tok/s** *(58.0/str)* | 133 ms | 104.6 tok/s *(53.8/str)* | 140 ms |
-| **×4** | **155.1 tok/s** *(41.0/str)* | 222 ms | 146.2 tok/s *(39.6/str)* | 234 ms |
-| **×8** | **231.4 tok/s** *(32.2/str)* | 397 ms | 190.1 tok/s *(27.9/str)* | 424 ms |
-| **×16** | — | — | **233.2 tok/s** *(15.5/str)* | 812 ms |
+### Decode Throughput — Prose
 
-<sub>*Note: Speculative decode throughput scales with draft acceptance rate and varies with prompt entropy — high-entropy creative/open-ended chat typically runs ~55–65 tok/s, while structured prose and code reach ~75–86+ tok/s. On low-acceptance prompts or high concurrency (`×8`), built-in MTP (`DFLASH=0`) can outperform DFlash2 because MTP uses CUDA decode graphs (`DECODE_GRAPH=1`), whereas DFlash2 disables decode graphs (`DECODE_GRAPH=0`).*</sub>
-
-### Decode Throughput — Code (`MTP` vs. Opt-In `DFlash2`)
-
-| Concurrency | MTP Agg (/ Stream) | MTP TTFT | DFlash2 Agg (/ Stream) | DFlash2 TTFT |
-|---|---:|---:|---:|---:|
-| **×1** | 85.0 tok/s *(85.0/str)* | 131 ms | **86.1 tok/s** *(86.1/str)* | 136 ms |
-| **×2** | 111.5 tok/s *(61.1/str)* | 194 ms | **148.7 tok/s** *(80.0/str)* | 198 ms |
-| **×4** | 156.7 tok/s *(44.1/str)* | 321 ms | **172.7 tok/s** *(49.2/str)* | 345 ms |
-| **×8** | **223.5 tok/s** *(31.4/str)* | 583 ms | 202.6 tok/s *(31.5/str)* | 607 ms |
-
-### Prefill Throughput — 4K to 256K Context (`MTP` vs. Opt-In `DFlash2`)
-
-| Context | Prompt Tokens | MTP Prefill (TTFT) | DFlash2 Prefill (TTFT) |
+| Concurrency | Aggregate | Per stream | TTFT (median) |
 |---|---:|---:|---:|
-| **4K** | ~4,145 | **6,534.8 tok/s** *(757 ms)* | 6,443.8 tok/s *(764 ms)* |
-| **8K** | 8,243 | 5,707.8 tok/s *(1.57 s)* | **5,775.9 tok/s** *(1.55 s)* |
-| **16K** | ~16,430 | 5,387.6 tok/s *(3.17 s)* | **5,550.6 tok/s** *(3.08 s)* |
-| **32K** | ~32,820 | 5,288.7 tok/s *(6.33 s)* | **5,377.7 tok/s** *(6.22 s)* |
-| **64K** | ~65,585 | 4,939.8 tok/s *(13.40 s)* | **5,064.7 tok/s** *(13.07 s)* |
-| **128K** | 131,121 | 4,802.7 tok/s *(27.42 s)* | **4,953.1 tok/s** *(26.59 s)* |
-| **256K** | ~262,195 | 4,526.9 tok/s *(58.04 s)* | **4,654.9 tok/s** *(56.45 s)* |
+| **×1** | **274.3 tok/s** | 282.2 tok/s | 29 ms |
+| **×2** | 266.8 tok/s | 135.8 tok/s | 41 ms |
+| **×4** | **517.6 tok/s** | 132.5 tok/s | 59 ms |
+| **×8** | **656.3 tok/s** | 123.8 tok/s | 109 ms |
+| **×16**† | 655.7 tok/s | 122.4 tok/s | 2187 ms |
+
+### Decode Throughput — Code
+
+| Concurrency | Aggregate | Per stream | TTFT (median) |
+|---|---:|---:|---:|
+| **×1** | **317.7 tok/s** | 324.4 tok/s | 19 ms |
+| **×2** | 320.9 tok/s | 163.8 tok/s | 38 ms |
+| **×4** | **577.7 tok/s** | 149.7 tok/s | 60 ms |
+| **×8** | **753.6 tok/s** | 144.5 tok/s | 134 ms |
+| **×16**† | 738.6 tok/s | 144.5 tok/s | 1819 ms |
+
+<sub>†`parallel=7` is the engine's own memory-sizing verdict at 262K context on 96 GB (`--parallel 8 needs 54.24 GiB, budget leaves 51.79 GiB`); ×16 oversubscribes the 7 stream slots, hence the flat aggregate and the TTFT step.</sub>
+
+### Prefill Throughput
+
+| Context | Prompt tokens | Prefill tok/s | TTFT | Needle recall |
+|---|---:|---:|---:|---|
+| **4K** | 4,345 | **13,041 tok/s** | 333 ms | PASS |
+| **16K** | 18,536 | **20,960 tok/s** | 884 ms | PASS |
+| **32K** | ~32,768 | ~42,300 tok/s | 774 ms | — |
+| **64K** | ~65,536 | ~41,900 tok/s | 1564 ms | — |
+| **128K** | ~131,072 | ~56,200 tok/s | 2331 ms | — |
+
+<sub>4K/16K are dedicated bench runs with needle-recall gates; 32K–128K are single-pass estimates (high run-to-run variance from prefix-cache state) — treat as order-of-magnitude.</sub>
+
+### Head-to-head, same GPU (A/B, this repo's `MEASURED/`)
+
+| | SGLang NVFP4 abliterated (prior resident) | **TF Cyber-Frost no-loop (this recipe)** |
+|---|---:|---:|
+| Prose ×1 | 42.2 tok/s | **177.6–274.3 tok/s** |
+| Code ×1 | 152.1 tok/s | **280.3–317.7 tok/s** |
+| Prefill 16K | 20,336 tok/s | **20,960 tok/s** |
+| Conc ×8 agg | 411.7 tok/s | **576.1–656.3 tok/s** |
+
+<sub>Both legs: same harness family, 262K ctx, warmups discarded. The 177.6/280.3/576.1 cells are the original promotion gate run (`temp=0.6` bench defaults); the 274.3/317.7/656.3 cells are this matrix (`temp=0`, thinking off, median-of-3). ranges reflect sampler sensitivity, not noise.</sub>
 
 ---
 
-## Quality & Verification
-
-Every optimization wave is gated on executable correctness, long-context recall, host unit tests, and PTXAS register/spill audits:
-
-| Verification Suite | Result | Details |
-|---|---|---|
+---|---|---|
 | [`scripts/quality_check.py`](scripts/quality_check.py) | **7 / 7 PASS** | Executable coding, math, and reasoning checks (`88–98 tok/s`) |
 | [`scripts/hard_quality_eval.py`](scripts/hard_quality_eval.py) | **19 / 21** *(20 / 21 semantic)* | Hard math, 5 executable Python algorithms, logic, JSON/SQL constraints, 8K 3-needle recall, `temp=0.6` prose (`dist2=0.957`, `dist3=0.995`) |
 | **Long-Context Needle Recall** | **100% PASS** | Exact recall at `4.3K`, `18.5K`, `68.1K`, `82.9K`, and `127.1K` tokens |

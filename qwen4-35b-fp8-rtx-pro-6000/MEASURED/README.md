@@ -32,3 +32,24 @@ Drafter: built-in MTP (accept ~59.7%, 2.36 tok/round). The DFlash2 drafter snaps
    `-p 8888:8888` on the bridge network instead.
 6. Recipe defaults (`PARALLEL=16`, `CONTEXT=524288`) do not fit 96 GB with loop passes; the
    engine's own sizing error is authoritative — `--parallel 7` at 262144 ctx.
+
+
+## Full decode matrix (2026-12-07, follow-up session)
+
+`temp=0`, thinking off, median of 3 runs/cell, warmup discarded, 262K ctx / par 7 / FP8 KV / MTP.
+Decode cells steady-state (warm prefix cache).
+
+| Concurrency | Prose agg (/str, TTFT) | Code agg (/str, TTFT) |
+|---|---|---|
+| x1 | 274.3 (282.2, 29 ms) | 317.7 (324.4, 19 ms) |
+| x2 | 266.8 (135.8, 41 ms) | 320.9 (163.8, 38 ms) |
+| x4 | 517.6 (132.5, 59 ms) | 577.7 (149.7, 60 ms) |
+| x8 | 656.3 (123.8, 109 ms) | 753.6 (144.5, 134 ms) |
+| x16 | 655.7 (122.4, 2187 ms) | 738.6 (144.5, 1819 ms) |
+
+x16 oversubscribes the 7 stream slots (par 7 is the engine's memory-sizing verdict at 262K on 96 GB), hence flat aggregate + TTFT step.
+
+Prefill (single-pass estimates, 32K+; 4K/16K from the gated bench above):
+32K ~42.3K tok/s (774 ms) - 64K ~41.9K (1564 ms) - 128K ~56.2K (2331 ms). High variance from prefix-cache state; order-of-magnitude only.
+
+Sampler sensitivity: promotion-gate run (temp 0.6, bench defaults) read 177.6 prose / 280.3 code / 576.1 agg@8 on the same build - the delta vs this matrix is the sampler, not the engine.
