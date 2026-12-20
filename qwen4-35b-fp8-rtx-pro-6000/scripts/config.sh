@@ -5,6 +5,9 @@
 
 IMAGE="${IMAGE:-tensorfold:source}"
 CONTAINER_NAME="${CONTAINER_NAME:-qwen4-35b-a3b-fp8}"
+DOCKER_BIN="${DOCKER_BIN:-docker}"
+GPU_ID="${GPU_ID:-}"
+MODEL_VOLUME="${MODEL_VOLUME:-}"
 
 # Optional Cyber-Frost variant: 0 (default, Qwen4-35B-A3B) | 1 (Blackfrost-AI/Cyber-Frost-35B-FP8)
 CYBER="${CYBER:-0}"

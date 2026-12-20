@@ -131,15 +131,23 @@ if [[ "${DFLASH:-1}" == "1" ]]; then
   fi
 fi
 
+GPU_ARG=(--gpus all)
+if [[ -n "${GPU_ID:-}" ]]; then
+  GPU_ARG=(--gpus "device=${GPU_ID}")
+fi
+MODEL_MOUNT=(-v "$HF_CACHE:/huggingface:ro")
+if [[ -n "${MODEL_VOLUME:-}" ]]; then
+  MODEL_MOUNT+=(-v "${MODEL_VOLUME}:/data")
+fi
 DOCKER_CMD=(
-  docker run -d
+  "$DOCKER_BIN" run -d
   --name "$CONTAINER_NAME"
-  --gpus all
+  "${GPU_ARG[@]}"
   --ipc=host
   --network host
   --restart unless-stopped
   --entrypoint tensorfold-native
-  -v "$HF_CACHE:/huggingface:ro"
+  "${MODEL_MOUNT[@]}"
   "${EXTRA_MOUNTS[@]}"
   -e "HF_HOME=/huggingface"
   -e "TENSORFOLD_MEMORY_RESERVE_GIB=$MEMORY_RESERVE_GIB"
