@@ -1,18 +1,18 @@
-<h1 align="center">Cyber-Frost-35B-FP8 on RTX PRO 6000 Blackwell<br/><sub><code>sm_120</code> · 262K ctx · TensorFold (Looped opt-in)</sub></h1>
+<h1 align="center">Cyber-Frost-35B-FP8 on RTX PRO 6000 Blackwell<br/><sub><code>sm_120</code> · 384K ctx · TensorFold (Looped opt-in)</sub></h1>
 
 <p align="center">
   <sub><b>by GSGun</b> — modified from Mia's AI Lab DGX Spark recipe (Apache-2.0)</sub>
   <br><br>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0" /></a>
   <a href="#performance"><img src="https://img.shields.io/badge/CUDA-sm__120_RTX_PRO_6000-76B900.svg" alt="RTX PRO 6000 sm_120" /></a>
-  <a href="#performance"><img src="https://img.shields.io/badge/Context-262K_(FP8_KV)-orange.svg" alt="Context 262K FP8 KV" /></a>
+  <a href="#performance"><img src="https://img.shields.io/badge/Context-384K_(FP8_KV)-orange.svg" alt="Context 384K FP8 KV" /></a>
 </p>
 
 <p align="center">
   <img src=".github/banner.webp" alt="Cyber-Frost-35B-FP8 on RTX PRO 6000 (sm_120) — TensorFold, by GSGun" width="100%" />
 </p>
 
-> **Port notice (gsgun/LLMRecipes):** this is MiaAI-Lab's DGX Spark recipe (`Qwen4-35B-FP8-DGX-Spark`, Apache-2.0) ported to **NVIDIA RTX PRO 6000 Blackwell, `sm_120`** and deployed on a Windows 11 / WSL2 host (Docker Desktop). Port changes: native-arch Zig download in `TensorFold/Dockerfile.source`, `TensorFold/Dockerfile.sm120` overlay installing the `-Dgpu=sm_120` binary over the shipped `sm_121` one, and a named-volume model layout for hosts with broken Docker bind mounts. Measured on RTX PRO 6000 96 GB at 262K ctx / 7 streams (no loop): **177.6 tok/s prose, 280.3 code, 576.1 agg @ x8**, vs 42.2 / 152.1 / 411.7 for a SGLang NVFP4 baseline on the same GPU. Everything below is upstream's documentation for the original `sm_121` target.
+> **Port notice (gsgun/LLMRecipes):** this is MiaAI-Lab's DGX Spark recipe (`Qwen4-35B-FP8-DGX-Spark`, Apache-2.0) ported to **NVIDIA RTX PRO 6000 Blackwell, `sm_120`** and deployed on a Windows 11 / WSL2 host (Docker Desktop). Port changes: native-arch Zig download in `TensorFold/Dockerfile.source`, `TensorFold/Dockerfile.sm120` overlay installing the `-Dgpu=sm_120` binary over the shipped `sm_121` one, and a named-volume model layout for hosts with broken Docker bind mounts. Defaults: 384K ctx / 8 streams (2026-12 retune; A/B vs 1M/16 parity: prose 362 vs 340–346 tok/s, code 383 vs 381, agg@x8 735 vs 729). Prior gate measured at 262K ctx / 7 streams (no loop): **177.6 tok/s prose, 280.3 code, 576.1 agg @ x8**, vs 42.2 / 152.1 / 411.7 for a SGLang NVFP4 baseline on the same GPU. Everything below is upstream's documentation for the original `sm_121` target.
 
 High-performance local serving, custom Blackwell CUDA kernels, DFlash2 speculative drafting, opt-in Looped recurrent depth, reproducible benchmarks, and quality verification for **`Qwen/Qwen4-35B-A3B-FP8`** (plus opt-in BF16 and `Blackfrost-AI/Cyber-Frost-35B-FP8`) on **NVIDIA DGX Spark (GB10, `sm_121`)** using **TensorFold (`flashnext`)**.
 
@@ -175,9 +175,9 @@ All defaults live in [`scripts/config.sh`](scripts/config.sh) and can be overrid
 | `MODEL_PRECISION` | `fp8` | `fp8` (`Qwen/Qwen4-35B-A3B-FP8`) or `bf16` (`Qwen/Qwen4-35B-A3B`) |
 | `CYBER` | `0` | Opt-in: set `CYBER=1` to load [`Blackfrost-AI/Cyber-Frost-35B-FP8`](https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B-FP8) with [`Blackfrost-AI/Cyber-Frost-35B-DFlash2`](https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B-DFlash2) |
 | `PORT` / `HOST` | `8888` / `0.0.0.0` | Server bind address and port |
-| `CONTEXT` | `524288` | Default 512K context window (up to `1048576` / 1M max supported) |
+| `CONTEXT` | `393216` | Default 384K context window (up to `1048576` / 1M max supported) |
 | `KV_DTYPE` | `fp8` | KV cache precision (`fp8` or `bf16`) |
-| `PARALLEL` | `16` | Max concurrent request streams |
+| `PARALLEL` | `8` | Max concurrent request streams |
 | `KV_PAGES` / `KV_PAGES_ALL` | `256` / `0` | Page size (tokens) and contiguous lane-0 + paged lanes 1–15 pool (~3.89M total KV tokens / 55.43 GiB on 128 GB DGX Spark) |
 | `MEMORY_RESERVE_GIB` | `2` | Host/GPU memory headroom reserve (GiB) |
 | `DENSE_FP8` / `HEAD_FP8` | `1` / `1` | Load-time `1×64` `FP8G` quantization for dense projections and `lm_head` |
@@ -187,6 +187,9 @@ All defaults live in [`scripts/config.sh`](scripts/config.sh) and can be overrid
 | `VISION` / `VISION_MAX_IMAGES` | `1` / `50` | Enable multimodal vision support |
 | `LOOP_PASSES` / `LOOP_CD_OMEGA` | unset | Opt-in Looped recurrent depth (`2` or `3` passes; optional LoopCD-Hidden) |
 | `DFLASH` / `DFLASH_MODEL` / `DFLASH_TAP` | `1` / `RadixArk/Qwen4-35B-A3B-Dflash2` / `6` | DFlash2 speculative drafter (default on single-GPU; set `DFLASH=0` for built-in MTP) |
+| `DFLASH_GRAPH` / `DFLASH_ABSORB_BATCH` | `1` / `1` | DFlash2 CUDA graph + absorb-batch flags (passed as `TF_DFLASH_GRAPH` / `TF_Q35_DFLASH_ABSORB_BATCH`) |
+| `TABLE_WARM` | `0` | Set `1` to pass `TF_FLASHNEXT_TABLE_WARM=1` |
+| `EXTRA_EOS` | unset | Extra EOS token(s) passed as `TF_EXTRA_EOS` |
 
 ---
 
@@ -195,7 +198,7 @@ All defaults live in [`scripts/config.sh`](scripts/config.sh) and can be overrid
 Support for **`RadixArk/Qwen4-35B-A3B-Dflash2`** (`~0.75 GiB`, block-8 causal speculative drafter) is built into TensorFold (`flashnext`) and enabled by default (`DFLASH=1`). When `CYBER=1`, `start.sh` automatically downloads (if not cached) and uses **`Blackfrost-AI/Cyber-Frost-35B-DFlash2`**.
 
 ```bash
-./start.sh restart             # Default: DFlash2 drafter (512K ctx, 16 streams)
+./start.sh restart             # Default: DFlash2 drafter (384K ctx, 8 streams)
 DFLASH=0 ./start.sh restart    # Switch to built-in MTP drafter
 ```
 

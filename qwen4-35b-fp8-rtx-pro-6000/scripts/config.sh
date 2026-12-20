@@ -37,9 +37,9 @@ STATE_DIR="${STATE_DIR:-./.state}"
 HOST="${HOST:-0.0.0.0}"
 PORT="${PORT:-8888}"
 
-CONTEXT="${CONTEXT:-524288}"  # 512K default; up to 1048576 (1M) supported
+CONTEXT="${CONTEXT:-393216}"  # 384K default; up to 1048576 (1M) supported
 KV_DTYPE="${KV_DTYPE:-fp8}"
-PARALLEL="${PARALLEL:-16}"
+PARALLEL="${PARALLEL:-8}"
 MEMORY_RESERVE_GIB="${MEMORY_RESERVE_GIB:-2}"
 DROP_CACHES="${DROP_CACHES:-1}"
 KV_PAGES="${KV_PAGES:-256}"
@@ -80,6 +80,10 @@ DFLASH="${DFLASH:-1}"
 DFLASH_MODEL="${DFLASH_MODEL:-RadixArk/Qwen4-35B-A3B-Dflash2}"
 DFLASH_DIR="${DFLASH_DIR:-}"
 DFLASH_TAP="${DFLASH_TAP:-6}"
+DFLASH_GRAPH="${DFLASH_GRAPH:-1}"
+DFLASH_ABSORB_BATCH="${DFLASH_ABSORB_BATCH:-1}"
+TABLE_WARM="${TABLE_WARM:-0}"
+EXTRA_EOS="${EXTRA_EOS:-}"
 
 log()  { printf '[%s] %s\n' "$(date +%H:%M:%S)" "$*"; }
 warn() { printf '[%s] WARN: %s\n' "$(date +%H:%M:%S)" "$*" >&2; }

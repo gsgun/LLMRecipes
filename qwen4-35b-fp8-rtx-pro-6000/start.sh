@@ -192,6 +192,12 @@ if [[ "${LOOP_PASSES:-1}" != "1" ]] || [[ -n "${LOOP_DIR:-}" ]]; then
     DOCKER_CMD+=(-e "TF_FLASHNEXT_LOOP_CD_OMEGA=$LOOP_CD_OMEGA")
   fi
 fi
+if [[ "${TABLE_WARM:-0}" == "1" ]]; then
+  DOCKER_CMD+=(-e "TF_FLASHNEXT_TABLE_WARM=1")
+fi
+if [[ -n "${EXTRA_EOS:-}" ]]; then
+  DOCKER_CMD+=(-e "TF_EXTRA_EOS=$EXTRA_EOS")
+fi
 if (( USE_DFLASH )); then
   HOST_DFLASH_DIR=""
   if [[ -n "${DFLASH_DIR:-}" ]]; then
@@ -228,6 +234,8 @@ if (( USE_DFLASH )); then
     CONTAINER_DFLASH_PATH="/dflash2"
   fi
   DOCKER_CMD+=(-e "TF_FLASHNEXT_TAP=${DFLASH_TAP:-6}")
+  DOCKER_CMD+=(-e "TF_DFLASH_GRAPH=${DFLASH_GRAPH:-1}")
+  DOCKER_CMD+=(-e "TF_Q35_DFLASH_ABSORB_BATCH=${DFLASH_ABSORB_BATCH:-1}")
   SERVE_ARGS+=(--drafter "$CONTAINER_DFLASH_PATH")
 fi
 DOCKER_CMD+=(
