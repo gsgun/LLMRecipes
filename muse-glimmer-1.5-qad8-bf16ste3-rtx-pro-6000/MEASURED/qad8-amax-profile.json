@@ -1,0 +1,318 @@
+{
+  "layers": [
+    {
+      "layer": 0,
+      "amax": 129.0,
+      "amax_median": 129.0,
+      "mean_abs": 0.08938062638044357
+    },
+    {
+      "layer": 1,
+      "amax": 116.0,
+      "amax_median": 116.0,
+      "mean_abs": 0.12914958794911702
+    },
+    {
+      "layer": 2,
+      "amax": 163.0,
+      "amax_median": 161.0,
+      "mean_abs": 0.1273078590631485
+    },
+    {
+      "layer": 3,
+      "amax": 173.0,
+      "amax_median": 173.0,
+      "mean_abs": 0.08230304916699728
+    },
+    {
+      "layer": 4,
+      "amax": 304.0,
+      "amax_median": 302.0,
+      "mean_abs": 0.10465745429197947
+    },
+    {
+      "layer": 5,
+      "amax": 117.5,
+      "amax_median": 117.5,
+      "mean_abs": 0.11599329014619192
+    },
+    {
+      "layer": 6,
+      "amax": 194.0,
+      "amax_median": 193.0,
+      "mean_abs": 0.13538261651992797
+    },
+    {
+      "layer": 7,
+      "amax": 111.0,
+      "amax_median": 111.0,
+      "mean_abs": 0.12354305237531663
+    },
+    {
+      "layer": 8,
+      "amax": 80.5,
+      "amax_median": 80.5,
+      "mean_abs": 0.07799177219470342
+    },
+    {
+      "layer": 9,
+      "amax": 38.25,
+      "amax_median": 38.0,
+      "mean_abs": 0.07645369917154313
+    },
+    {
+      "layer": 10,
+      "amax": 117.0,
+      "amax_median": 117.0,
+      "mean_abs": 0.09516835808753968
+    },
+    {
+      "layer": 11,
+      "amax": 51.0,
+      "amax_median": 51.0,
+      "mean_abs": 0.06809104482332866
+    },
+    {
+      "layer": 12,
+      "amax": 43.0,
+      "amax_median": 43.0,
+      "mean_abs": 0.06808502823114396
+    },
+    {
+      "layer": 13,
+      "amax": 19.0,
+      "amax_median": 18.125,
+      "mean_abs": 0.06517663598060608
+    },
+    {
+      "layer": 14,
+      "amax": 42.75,
+      "amax_median": 42.75,
+      "mean_abs": 0.06254393085837365
+    },
+    {
+      "layer": 15,
+      "amax": 26.125,
+      "amax_median": 17.0,
+      "mean_abs": 0.06124858905871709
+    },
+    {
+      "layer": 16,
+      "amax": 31.875,
+      "amax_median": 31.75,
+      "mean_abs": 0.04801231175661087
+    },
+    {
+      "layer": 17,
+      "amax": 26.375,
+      "amax_median": 26.375,
+      "mean_abs": 0.0440256488819917
+    },
+    {
+      "layer": 18,
+      "amax": 35.25,
+      "amax_median": 35.25,
+      "mean_abs": 0.043969800074895225
+    },
+    {
+      "layer": 19,
+      "amax": 38.0,
+      "amax_median": 37.75,
+      "mean_abs": 0.04028001005450885
+    },
+    {
+      "layer": 20,
+      "amax": 27.375,
+      "amax_median": 27.25,
+      "mean_abs": 0.04429997603098552
+    },
+    {
+      "layer": 21,
+      "amax": 43.25,
+      "amax_median": 43.0,
+      "mean_abs": 0.07038654039303462
+    },
+    {
+      "layer": 22,
+      "amax": 65.0,
+      "amax_median": 65.0,
+      "mean_abs": 0.08210555265347162
+    },
+    {
+      "layer": 23,
+      "amax": 56.0,
+      "amax_median": 56.0,
+      "mean_abs": 0.05188655604918798
+    },
+    {
+      "layer": 24,
+      "amax": 32.25,
+      "amax_median": 32.25,
+      "mean_abs": 0.03842491085330645
+    },
+    {
+      "layer": 25,
+      "amax": 23.5,
+      "amax_median": 23.5,
+      "mean_abs": 0.02720882520079613
+    },
+    {
+      "layer": 26,
+      "amax": 28.625,
+      "amax_median": 28.5,
+      "mean_abs": 0.03164523479839166
+    },
+    {
+      "layer": 27,
+      "amax": 15.75,
+      "amax_median": 15.75,
+      "mean_abs": 0.024996506546934447
+    },
+    {
+      "layer": 28,
+      "amax": 12.1875,
+      "amax_median": 12.1875,
+      "mean_abs": 0.023772657414277396
+    },
+    {
+      "layer": 29,
+      "amax": 17.0,
+      "amax_median": 17.0,
+      "mean_abs": 0.02529932235678037
+    },
+    {
+      "layer": 30,
+      "amax": 12.625,
+      "amax_median": 12.5625,
+      "mean_abs": 0.02396467886865139
+    },
+    {
+      "layer": 31,
+      "amax": 11.6875,
+      "amax_median": 11.5625,
+      "mean_abs": 0.02177328827480475
+    },
+    {
+      "layer": 32,
+      "amax": 15.3125,
+      "amax_median": 15.25,
+      "mean_abs": 0.021080485731363296
+    },
+    {
+      "layer": 33,
+      "amax": 19.75,
+      "amax_median": 19.375,
+      "mean_abs": 0.018661198392510413
+    },
+    {
+      "layer": 34,
+      "amax": 6.96875,
+      "amax_median": 6.9375,
+      "mean_abs": 0.023663810019691787
+    },
+    {
+      "layer": 35,
+      "amax": 9.875,
+      "amax_median": 9.8125,
+      "mean_abs": 0.021428027376532554
+    },
+    {
+      "layer": 36,
+      "amax": 5.84375,
+      "amax_median": 5.6875,
+      "mean_abs": 0.024604508777459462
+    },
+    {
+      "layer": 37,
+      "amax": 12.75,
+      "amax_median": 12.75,
+      "mean_abs": 0.03621602033575376
+    },
+    {
+      "layer": 38,
+      "amax": 29.125,
+      "amax_median": 29.125,
+      "mean_abs": 0.05252287089824677
+    },
+    {
+      "layer": 39,
+      "amax": 24.875,
+      "amax_median": 24.625,
+      "mean_abs": 0.0371111844976743
+    },
+    {
+      "layer": 40,
+      "amax": 33.0,
+      "amax_median": 32.5,
+      "mean_abs": 0.047110305974880855
+    },
+    {
+      "layer": 41,
+      "amax": 28.25,
+      "amax_median": 28.25,
+      "mean_abs": 0.048903697480758034
+    },
+    {
+      "layer": 42,
+      "amax": 52.75,
+      "amax_median": 52.5,
+      "mean_abs": 0.06424871981143951
+    },
+    {
+      "layer": 43,
+      "amax": 59.5,
+      "amax_median": 59.0,
+      "mean_abs": 0.09134161273638407
+    },
+    {
+      "layer": 44,
+      "amax": 77.0,
+      "amax_median": 47.5,
+      "mean_abs": 0.1229328562815984
+    },
+    {
+      "layer": 45,
+      "amax": 40.0,
+      "amax_median": 39.5,
+      "mean_abs": 0.08618691762288412
+    },
+    {
+      "layer": 46,
+      "amax": 43.75,
+      "amax_median": 43.5,
+      "mean_abs": 0.08098988483349483
+    },
+    {
+      "layer": 47,
+      "amax": 49.0,
+      "amax_median": 49.0,
+      "mean_abs": 0.09848408649365108
+    },
+    {
+      "layer": 48,
+      "amax": 25.375,
+      "amax_median": 25.0,
+      "mean_abs": 0.07216697186231613
+    },
+    {
+      "layer": 49,
+      "amax": 27.625,
+      "amax_median": 21.375,
+      "mean_abs": 0.0697420318921407
+    },
+    {
+      "layer": 50,
+      "amax": 35.75,
+      "amax_median": 27.875,
+      "mean_abs": 0.09130720396836599
+    },
+    {
+      "layer": 51,
+      "amax": 18.5,
+      "amax_median": 16.625,
+      "mean_abs": 0.09451140662034353
+    }
+  ],
+  "n_seqs": 15,
+  "n_samples_per_layer": 15
+}
