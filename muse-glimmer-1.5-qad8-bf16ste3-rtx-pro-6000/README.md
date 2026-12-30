@@ -92,10 +92,30 @@ Production runs as the systemd user unit `basalt-muse-glimmer`
 stock v0.11.0 release engine lacks the qad8 hot-grid pack path and fails at
 load. `--python <venv>/bin/python3` must be the LAST argument.
 
+## KV pool sizing (different GPU, different pool)
+
+The pack is KV-agnostic — the KV pool is a **runtime serve flag** (`--kv-pool`),
+not a property of the pack. No new pack, re-encode, or HF upload is needed to
+change it; set `KV_POOL` at server start and restart:
+
+| `KV_POOL` | FP8 KV footprint |
+|---|---|
+| 2,621,440 | 18.21 GiB (production default, RTX PRO 6000 96 GiB) |
+| 1,048,576 | 7.29 GiB (fits a 24 GiB GPU) |
+| 524,288 | 3.65 GiB (small-GPU / low-parallelism) |
+| 131,072 | 0.91 GiB (single-stream / smoke tests) |
+
+`./scripts/size-kv-pool.sh [gpu]` computes the largest pool that fits the GPU's
+free VRAM after a 16 GiB weights floor and 1.5 GiB serve reserve. It refuses
+when the pack doesn't fit at any pool size. Reducing `--max-context` and
+`--max-running` (via `CONTEXT`/`PARALLEL`) is the other half of small-GPU
+tuning — the pool alone doesn't cap how much a single request can hold.
+
 ## Files
 
 - `AGENT-BUILD-NOTES.md` — machine contract, fork build, unit file, bench protocol, gates
 - `start.sh` — env-default launcher mirroring the prod unit
+- `scripts/size-kv-pool.sh` — compute a safe `--kv-pool` for your GPU
 - `MEASURED/` — raw bench JSONs (legs, quality gate, amax profile)
 - `LICENSE` / `NOTICE.md` — Apache-2.0; Blackfrost-Research + Basalt attributions
 
