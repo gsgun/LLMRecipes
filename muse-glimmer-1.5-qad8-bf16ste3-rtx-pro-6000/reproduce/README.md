@@ -14,7 +14,7 @@ in the pack; FP4 caches are hot-grid-only with per-`Mat` MXFP8 dispatch.
 | Target | 1× NVIDIA RTX PRO 6000 Blackwell (`sm_120`), Windows 11 / WSL2 |
 | Serve flags | `--spec 16`, `--vision dynamic`, `--kv int8` (FP8 KV), `--kv-pool 2621440` |
 | Pack size | 48.0 GB |
-| Pack SHA-256 | **PENDING** — fingerprint is computed by the `qad8hash` watcher on orion immediately after the HF upload completes; fill in here + `SHA256SUMS` when done. |
+| Pack SHA-256 | `e50566160e21750d6b7f906beba5a6fc6b03522e081a31ef4152f439eb24643e` — computed on orion after upload completion (HF upload log: DONE, 144.0 min). Verify with `sha256sum -c reproduce/SHA256SUMS`. |
 
 ## Rebuild outline
 

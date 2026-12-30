@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "pack": "Muse-Glimmer-1.5-30B-DERISKED-QAD8-BF16STE3.basalt",
+  "pack_sha256": "e50566160e21750d6b7f906beba5a6fc6b03522e081a31ef4152f439eb24643e",
+  "pack_size": "45 GiB (as observed on orion; upload commit declared 48.0 GB)",
+  "source_checkpoint": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED",
+  "pack_type": "QAD8-BF16STE3 dual-section Basalt pack: E4M3 BF16 masters retained + FP4 (E2M1 + block scales) decode cache, STE rounding (strict-> ties, divide-by-2 exponent scaling)",
+  "converter": "Basalt fork basalt-src-qad8, --qad8 dual-section converter",
+  "engine": {
+    "fork": "basalt-src-qad8",
+    "commits": [
+      "e8ad414 (P0 spec-taper)",
+      "ae680fc (P1 fused SwiGLU+NVFP4 quantize, bitwise parity)"
+    ]
+  },
+  "target": "1x NVIDIA RTX PRO 6000 Blackwell (sm_120), Windows 11 / WSL2",
+  "serve_flags": "--spec 16 --vision dynamic --kv int8 (FP8 KV) --kv-pool 2621440",
+  "hf_repo": "gsgun/Muse-Glimmer-1.5-30B-DERISKED-QAD8-BF16STE3-Basalt",
+  "github_recipe": "gsgun/LLMRecipes/muse-glimmer-1.5-qad8-bf16ste3-rtx-pro-6000",
+  "hash_provenance": "SHA-256 computed on orion by the qad8hash watcher immediately after the HF upload completed (log: DONE, pack uploaded in 144.0 min)."
+}
