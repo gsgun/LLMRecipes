@@ -12,14 +12,14 @@ set -euo pipefail
 
 GPU="${1:-0}"
 RESERVE_MIB=1536
-WEIGHTS_FLOOR_GIB=16
+WEIGHTS_FLOOR_GIB=17           # engine places 16.3 GiB of weights; +margin
 BYTES_PER_TOKEN=7168          # 7.0 KiB/token (conservative; measured 6.9 KiB)
 
 if ! command -v nvidia-smi >/dev/null 2>&1; then
   cat <<'EOF'
 nvidia-smi not available — manual sizing (FP8 KV pool, ~6.9 KiB/token):
 
-  pool_tokens = (free_VRAM_GiB - 16 GiB weights floor - 1.5 GiB reserve)
+  pool_tokens = (free_VRAM_GiB - 17 GiB weights floor - 1.5 GiB reserve)
                 / 0.00695 GiB/token
 
 Reference points:

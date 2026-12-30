@@ -27,7 +27,7 @@ with DFlash speculative drafting (`--spec 16`) and vision.
 | Draft spec | DFlash 5x16 head, `--spec 16` window, batch-tapered in-engine |
 | Context | 1,048,576-token pack / 393,216 served |
 | KV | FP8 (`--kv int8`), pool 2,621,440 tokens elastic |
-| GPU placement | ~33.3 GiB weights + KV (unit co-resident with MedGemma :8894; >=15 GiB free VRAM at all times) |
+| GPU placement | 16.3 GiB weights placed on GPU; KV pool 18.21 GiB held from start, elastic to 33.26 GiB (4,718,592 positions @6.9 KiB); co-resident with MedGemma :8894, >=15 GiB free VRAM maintained |
 
 ## Quality gate (n=4136-prompt harness, vs STE fp16 reference)
 
@@ -106,8 +106,8 @@ change it; set `KV_POOL` at server start and restart:
 | 131,072 | 0.91 GiB (single-stream / smoke tests) |
 
 `./scripts/size-kv-pool.sh [gpu]` computes the largest pool that fits the GPU's
-free VRAM after a 16 GiB weights floor and 1.5 GiB serve reserve. It refuses
-when the pack doesn't fit at any pool size. Reducing `--max-context` and
+free VRAM after a 17 GiB weights floor (16.3 GiB actual placement + margin) and
+1.5 GiB serve reserve. It refuses when the pack doesn't fit at any pool size. Reducing `--max-context` and
 `--max-running` (via `CONTEXT`/`PARALLEL`) is the other half of small-GPU
 tuning — the pool alone doesn't cap how much a single request can hold.
 
