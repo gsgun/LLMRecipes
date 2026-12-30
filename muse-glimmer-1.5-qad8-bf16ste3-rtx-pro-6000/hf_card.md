@@ -36,11 +36,12 @@ drafting (`--spec 16`) and vision.
 
 | | |
 |---|---|
-| File | `Muse-Glimmer-1.5-30B-DERISKED-QAD8-BF16STE3.basalt` — 48,032,423,764 bytes |
+| File | `Muse-Glimmer-1.5-30B-DERISKED-QAD8-BF16STE3.basalt` — 48,032,423,764 bytes (dual-section: MXFP8 master + NVFP4 FP4 cache + drafter/vision) |
 | Layers / dims | 52 L, E 6656, 32 Q + 2 KV heads (hd 128), ff 19968 |
 | Draft spec | DFlash 5×16 head, `--spec 16` window, batch-tapered in-engine (P0) |
 | Context | 1,048,576-token pack / 393,216 served |
 | KV | FP8 (`--kv int8`), pool 2,621,440 tokens elastic |
+| GPU placement | 16.3 GiB weights placed on GPU; KV pool 18.21 GiB held from start, elastic to 33.26 GiB (4,718,592 positions @6.9 KiB) |
 | Engine | Basalt fork `basalt-src-qad8` — P0 spec-taper (`e8ad414`), P1 fused SwiGLU+NVFP4 quantize (`ae680fc`). Stock v0.11.0 release binary cannot load this pack. |
 
 ## Quality gate (n=4136-prompt harness, vs STE fp16 reference)
@@ -76,6 +77,24 @@ git clone https://github.com/gsgun/LLMRecipes.git
 cd LLMRecipes/muse-glimmer-1.5-qad8-bf16ste3-rtx-pro-6000
 ./start.sh    # needs the basalt fork binary; mirrors the prod systemd unit
 ```
+
+## KV pool sizing
+
+The pack is **KV-agnostic** — the KV pool is a runtime serve flag (`--kv-pool`),
+not a pack property. No new pack, re-encode, or upload is needed to change it;
+set `KV_POOL` at server start and restart:
+
+| `KV_POOL` | FP8 KV footprint |
+|---|---|
+| 2,621,440 | 18.21 GiB (production default, RTX PRO 6000 96 GiB) |
+| 1,048,576 | 7.29 GiB (fits a 24 GiB GPU) |
+| 524,288 | 3.65 GiB (small-GPU / low-parallelism) |
+| 131,072 | 0.91 GiB (single-stream / smoke tests) |
+
+`./scripts/size-kv-pool.sh [gpu]` computes the largest pool that fits the GPU's
+free VRAM after a 17 GiB weights floor (16.3 GiB actual placement + margin) and
+1.5 GiB serve reserve. Reducing `--max-context` / `--max-running` (via
+`CONTEXT` / `PARALLEL`) is the other half of small-GPU tuning.
 
 Full machine contract, fork build, and bench protocol:
 [`AGENT-BUILD-NOTES.md`](https://github.com/gsgun/LLMRecipes/blob/main/muse-glimmer-1.5-qad8-bf16ste3-rtx-pro-6000/AGENT-BUILD-NOTES.md).
