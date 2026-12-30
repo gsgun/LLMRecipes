@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "tool": "basalt-converter",
+  "tool_version": "v0.11.0",
+  "converter": "basalt-src/tools/convert/checkpoint_gemma4.py (vision-tower gate patched)",
+  "build": {
+    "source": "google/medgemma-2-26B-A4B-it (pristine BF16, no abliteration edit)",
+    "checkpoint": "/home/gsgun/models/medgemma-2-26B-A4B-it",
+    "drafter": "gemma-4-26B-A4B-it-assistant (embedded drafter)",
+    "quant": "NVFP4 experts; routers F32; lm_head/embed F8_E4M3 per-row scales; drafter embedded",
+    "mlp_nvfp4_rejected": "hidden 2816 not multiple of 256",
+    "output": "/home/gsgun/models/basalt/MedGemma-2-26B-A4B-it-derisked-drafter.basalt",
+    "bytes": 18425227569,
+    "sections": 10,
+    "build_seconds": 767.2
+  },
+  "environment": {
+    "host": "orion (DESKTOP-OIHC890), Windows 11 / WSL2 Ubuntu-24.04",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, 600 W cap",
+    "arch": "sm_120 (compile sm_120a)",
+    "driver": "621.14",
+    "engine": "Basalt v0.11.0"
+  },
+  "source_shards_sha256": {
+    "model-00001-of-00002.safetensors": "8f584873ccc417950d8bb52d500d6164ceffbf987ccebb0de133f267ba5b7bb2",
+    "model-00002-of-00002.safetensors": "5a2b57639c1d71f64f7baa31a99b76dd3564d7c76547928e2b631431b3254e2b"
+  },
+  "output_sha256": {
+    "MedGemma-2-26B-A4B-it-derisked-drafter.basalt": "7fcbfc9a492060052d44cd30ea372d943ee858bde03714a0e773ebe518849617"
+  },
+  "placement": "placed cuda0 14.6 GiB / ram 1.4 GiB (1.4 GiB experts in RAM)",
+  "serve_flags": "basalt serve <pack> --gpu 0 --kv fp8 --max-context 262144 --max-running 6 --vision dynamic --host 0.0.0.0 --port 8894",
+  "derisk_gate": {
+    "json_schema_25_prompts_256tok": "23/25 (92%)",
+    "json_schema_25_prompts_512tok": "25/25 (100%)",
+    "boundary_refusals": "0%",
+    "coherence_repetition": "0%",
+    "errors": 0,
+    "median_request_t": "0.36 s",
+    "delta_kld": "not measured (Basalt has no saved-logit path)"
+  },
+  "paired_ab_vs_ablit": {
+    "derisked_median_decode_tok_s": 410.0,
+    "ablit_median_decode_tok_s": 422.0,
+    "derisked_draft_accept": "55.4% (2113/3814)",
+    "ablit_draft_accept": "60.6%"
+  },
+  "verdict": "PASS -> PROMOTE-CANARY (deployed as sole MedGemma resident)"
+}
