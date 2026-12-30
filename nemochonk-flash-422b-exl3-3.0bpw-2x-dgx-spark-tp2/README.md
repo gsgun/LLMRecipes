@@ -1,4 +1,6 @@
 # NemoChonk-Flash-422B-A24B-Preview EXL3 3.0 bpw — 2× DGX Spark (TP=2, warpgrid v0.10.2)
+> **UNVERIFIED 2026-12-30** — deployment status uncertain, no live confirmation. See [`UNVERIFIED.md`](UNVERIFIED.md).
+
 
 ![NemoChonk-Flash-422B EXL3 on 2x DGX Spark](banner.webp)
 

@@ -14,6 +14,8 @@
 </p>
 
 ## Agent Deployment Contract (Zero-Shot Machine-Readable)
+> **RETIRED 2026-12-30** — superseded by the derisked Basalt pack on `:8894`. Do not launch. See [`RETIRED.md`](RETIRED.md).
+
 
 Any autonomous agent deploying this recipe should follow this exact contract:
 

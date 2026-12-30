@@ -1,4 +1,6 @@
 # Qwen3.8-27B on 2× DGX Spark — 8-Bit TP=2 Hybrid (`boot91`)
+> **RETIRED 2026-12-30** — no longer resident. Kept for reference only. See [`RETIRED.md`](RETIRED.md).
+
 
 ![Qwen3.8-27B TP=2 on 2x DGX Spark](banner.webp)
 
