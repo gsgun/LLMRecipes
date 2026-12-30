@@ -1,5 +1,8 @@
 # MedGemma-2 26B A4B Derisked — Basalt NVFP4 (drafter) on RTX PRO 6000 Blackwell
 
+![MedGemma-2 26B A4B Derisked Basalt NVFP4 on RTX PRO 6000 Blackwell](banner.webp)
+
+
 Basalt v0.11.0 serving of `google/medgemma-2-26B-A4B-it`, quantized **once**
 from pristine BF16 with **no abliteration edit**. Drafter (gemma-4-26B-A4B-it-
 assistant) embedded. This is the de-risked counterpart of the ablit pack:

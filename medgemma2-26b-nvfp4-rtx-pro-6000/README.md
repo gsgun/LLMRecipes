@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src=".github/banner.webp" alt="MedGemma-2-26B-A4B-it Abliterated NVFP4 on RTX PRO 6000 Blackwell (sm_120) — SGLang, by GSGun" width="100%" />
+  ![MedGemma-2-26B-A4B-it Abliterated NVFP4 on RTX PRO 6000 Blackwell](banner.webp)
 </p>
 
 ## Agent Deployment Contract (Zero-Shot Machine-Readable)

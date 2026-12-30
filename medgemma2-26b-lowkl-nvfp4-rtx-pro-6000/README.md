@@ -1,5 +1,8 @@
 # MedGemma-2-26B-A4B-it — Abliterated (Low-KL) · NVFP4 · RTX PRO 6000 Blackwell
 
+![MedGemma-2-26B-A4B-it Abliterated Low-KL NVFP4 on RTX PRO 6000 Blackwell](banner.webp)
+
+
 > **Status: built, deployed, verified.** Orion (`192.168.8.136`) resident on `:8890`,
 > co-resident with `Cyber-Frost-35B-FP8`. Gate 2 clinical battery 3/3 PASS.
 > Weights: [`gsgun/medgemma-2-26B-A4B-it-abliterated-lowkl-NVFP4`](https://huggingface.co/gsgun/medgemma-2-26B-A4B-it-abliterated-lowkl-NVFP4).

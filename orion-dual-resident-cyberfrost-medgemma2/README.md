@@ -1,5 +1,8 @@
 # Dual-Resident RTX PRO 6000 Blackwell (96 GB): Cyber-Frost-35B-FP8 + MedGemma-2-26B-NVFP4
 
+![Dual-Resident Orion Cyber-Frost + MedGemma-2](banner.webp)
+
+
 Co-locates two production models simultaneously on a single **NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB VRAM)** under Windows 11 + WSL2 Docker Desktop:
 
 | Role | Model | Engine | Port | Context / Concurrency | KV Cache | VRAM |

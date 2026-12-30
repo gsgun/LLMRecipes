@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src=".github/banner.webp" alt="Cyber-Frost-35B-FP8 on RTX PRO 6000 (sm_120) — TensorFold, by GSGun" width="100%" />
+  ![Cyber-Frost-35B-FP8 on RTX PRO 6000 Blackwell](banner.webp)
 </p>
 
 > **Port notice (gsgun/LLMRecipes):** this is MiaAI-Lab's DGX Spark recipe (`Qwen4-35B-FP8-DGX-Spark`, Apache-2.0) ported to **NVIDIA RTX PRO 6000 Blackwell, `sm_120`** and deployed on a Windows 11 / WSL2 host (Docker Desktop). Port changes: native-arch Zig download in `TensorFold/Dockerfile.source`, `TensorFold/Dockerfile.sm120` overlay installing the `-Dgpu=sm_120` binary over the shipped `sm_121` one, and a named-volume model layout for hosts with broken Docker bind mounts. Defaults: 384K ctx / 8 streams (2026-12 retune; A/B vs 1M/16 parity: prose 362 vs 340–346 tok/s, code 383 vs 381, agg@x8 735 vs 729). Prior gate measured at 262K ctx / 7 streams (no loop): **177.6 tok/s prose, 280.3 code, 576.1 agg @ x8**, vs 42.2 / 152.1 / 411.7 for a SGLang NVFP4 baseline on the same GPU. Everything below is upstream's documentation for the original `sm_121` target.

@@ -1,5 +1,8 @@
 # Qwen3.8-27B on 2× DGX Spark — 8-Bit TP=2 Hybrid (`boot91`)
 
+![Qwen3.8-27B TP=2 on 2x DGX Spark](banner.webp)
+
+
 A 27B-parameter LLM serving on **two** NVIDIA DGX Sparks over a direct 200Gbps RoCEv2 link,
 running **8-bit affine weights** (`group_size=64`, `8.627 bpw`) with a hand-built CUDA W8A16
 kernel, `DFlash2` speculative decoding, and a 1-million-token pooled FP8 KV cache — with

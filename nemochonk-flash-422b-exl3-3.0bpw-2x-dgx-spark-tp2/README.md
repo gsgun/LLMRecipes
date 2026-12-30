@@ -1,5 +1,8 @@
 # NemoChonk-Flash-422B-A24B-Preview EXL3 3.0 bpw — 2× DGX Spark (TP=2, warpgrid v0.10.2)
 
+![NemoChonk-Flash-422B EXL3 on 2x DGX Spark](banner.webp)
+
+
 Serving recipe for `Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw`
 (155 GiB text backbone, 3.06 effective bpw, native MTP sidecar in the same
 checkpoint: `model-mtp.safetensors`, `mtp=1` loaded) on **2× NVIDIA DGX Spark

@@ -1,5 +1,8 @@
 # Muse-Glimmer-1.5-30B-DERISKED-NVFP4 on RTX Spark (sm_121)
 
+![Muse-Glimmer-1.5-30B-DERISKED-NVFP4 on RTX Spark](banner.webp)
+
+
 **Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4** served on a single
 **NVIDIA RTX Spark N1X (GB10, sm_121)** with **TensorFold** native CUDA,
 **DFlash-2** speculative drafting, and **vision** — the Blackwell-native
