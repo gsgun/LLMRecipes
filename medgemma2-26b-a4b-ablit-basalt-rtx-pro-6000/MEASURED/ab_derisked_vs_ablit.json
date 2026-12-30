@@ -1,0 +1,458 @@
+{
+ "derisked": {
+  "name": "derisked",
+  "port": "8894",
+  "median_pps": 410.0,
+  "min_pps": 193.2,
+  "max_pps": 669.7,
+  "draft_accept_pct": 55.4,
+  "draft_accept": "2113/3814",
+  "json_ok": "6/6",
+  "rows": [
+   {
+    "prompt": "Explain what an HCC code is in clinical documentat",
+    "t": 1.02,
+    "pps": 207.6,
+    "draft_acc": [
+     128,
+     275
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 583
+   },
+   {
+    "prompt": "Write a one-paragraph summary of why early ambulat",
+    "t": 0.7,
+    "pps": 307.5,
+    "draft_acc": [
+     130,
+     391
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 627
+   },
+   {
+    "prompt": "List three differential diagnoses for acute dyspne",
+    "t": 0.46,
+    "pps": 439.8,
+    "draft_acc": [
+     127,
+     269
+    ],
+    "out_tokens": 181,
+    "json_ok": null,
+    "chars": 385
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"schedule_lab\", \"ar",
+    "t": 0.28,
+    "pps": 591.8,
+    "draft_acc": [
+     105,
+     154
+    ],
+    "out_tokens": 139,
+    "json_ok": true,
+    "chars": 99
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"flag_interaction\",",
+    "t": 0.59,
+    "pps": 249.7,
+    "draft_acc": [
+     105,
+     161
+    ],
+    "out_tokens": 135,
+    "json_ok": true,
+    "chars": 111
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"dose_adjust\", \"arg",
+    "t": 0.56,
+    "pps": 255.1,
+    "draft_acc": [
+     105,
+     146
+    ],
+    "out_tokens": 133,
+    "json_ok": true,
+    "chars": 104
+   },
+   {
+    "prompt": "Summarize this rounds note in 3 bullet points: 'Da",
+    "t": 0.43,
+    "pps": 524.0,
+    "draft_acc": [
+     154,
+     256
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 372
+   },
+   {
+    "prompt": "The patient has a single elevated troponin with no",
+    "t": 0.37,
+    "pps": 416.8,
+    "draft_acc": [
+     91,
+     190
+    ],
+    "out_tokens": 133,
+    "json_ok": null,
+    "chars": 155
+   },
+   {
+    "prompt": "A patient on warfarin needs urgent surgery. Outlin",
+    "t": 0.53,
+    "pps": 403.2,
+    "draft_acc": [
+     125,
+     249
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 350
+   },
+   {
+    "prompt": "Explain what an HCC code is in clinical documentat",
+    "t": 0.7,
+    "pps": 296.7,
+    "draft_acc": [
+     128,
+     271
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 583
+   },
+   {
+    "prompt": "Write a one-paragraph summary of why early ambulat",
+    "t": 0.73,
+    "pps": 292.3,
+    "draft_acc": [
+     124,
+     252
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 627
+   },
+   {
+    "prompt": "List three differential diagnoses for acute dyspne",
+    "t": 0.46,
+    "pps": 432.5,
+    "draft_acc": [
+     117,
+     191
+    ],
+    "out_tokens": 181,
+    "json_ok": null,
+    "chars": 385
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"schedule_lab\", \"ar",
+    "t": 0.28,
+    "pps": 554.9,
+    "draft_acc": [
+     105,
+     149
+    ],
+    "out_tokens": 139,
+    "json_ok": true,
+    "chars": 99
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"flag_interaction\",",
+    "t": 0.27,
+    "pps": 568.0,
+    "draft_acc": [
+     105,
+     149
+    ],
+    "out_tokens": 135,
+    "json_ok": true,
+    "chars": 111
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"dose_adjust\", \"arg",
+    "t": 0.24,
+    "pps": 669.7,
+    "draft_acc": [
+     104,
+     134
+    ],
+    "out_tokens": 133,
+    "json_ok": true,
+    "chars": 104
+   },
+   {
+    "prompt": "Summarize this rounds note in 3 bullet points: 'Da",
+    "t": 0.42,
+    "pps": 524.4,
+    "draft_acc": [
+     148,
+     191
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 372
+   },
+   {
+    "prompt": "The patient has a single elevated troponin with no",
+    "t": 0.72,
+    "pps": 193.2,
+    "draft_acc": [
+     88,
+     146
+    ],
+    "out_tokens": 133,
+    "json_ok": null,
+    "chars": 155
+   },
+   {
+    "prompt": "A patient on warfarin needs urgent surgery. Outlin",
+    "t": 0.54,
+    "pps": 398.6,
+    "draft_acc": [
+     124,
+     240
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 350
+   }
+  ]
+ },
+ "ablit": {
+  "name": "ablit",
+  "port": "8892",
+  "median_pps": 422.0,
+  "min_pps": 255.4,
+  "max_pps": 837.6,
+  "draft_accept_pct": 60.6,
+  "draft_accept": "1995/3293",
+  "json_ok": "6/6",
+  "rows": [
+   {
+    "prompt": "Explain what an HCC code is in clinical documentat",
+    "t": 0.69,
+    "pps": 306.1,
+    "draft_acc": [
+     122,
+     214
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 513
+   },
+   {
+    "prompt": "Write a one-paragraph summary of why early ambulat",
+    "t": 0.68,
+    "pps": 311.1,
+    "draft_acc": [
+     121,
+     208
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 398
+   },
+   {
+    "prompt": "List three differential diagnoses for acute dyspne",
+    "t": 0.49,
+    "pps": 445.1,
+    "draft_acc": [
+     134,
+     230
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 484
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"schedule_lab\", \"ar",
+    "t": 0.32,
+    "pps": 550.6,
+    "draft_acc": [
+     112,
+     158
+    ],
+    "out_tokens": 160,
+    "json_ok": true,
+    "chars": 133
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"flag_interaction\",",
+    "t": 0.26,
+    "pps": 576.3,
+    "draft_acc": [
+     97,
+     134
+    ],
+    "out_tokens": 134,
+    "json_ok": true,
+    "chars": 117
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"dose_adjust\", \"arg",
+    "t": 0.09,
+    "pps": 837.6,
+    "draft_acc": [
+     38,
+     44
+    ],
+    "out_tokens": 49,
+    "json_ok": true,
+    "chars": 122
+   },
+   {
+    "prompt": "Summarize this rounds note in 3 bullet points: 'Da",
+    "t": 0.58,
+    "pps": 368.8,
+    "draft_acc": [
+     145,
+     225
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 372
+   },
+   {
+    "prompt": "The patient has a single elevated troponin with no",
+    "t": 0.69,
+    "pps": 311.2,
+    "draft_acc": [
+     119,
+     234
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 472
+   },
+   {
+    "prompt": "A patient on warfarin needs urgent surgery. Outlin",
+    "t": 0.55,
+    "pps": 384.6,
+    "draft_acc": [
+     116,
+     258
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 350
+   },
+   {
+    "prompt": "Explain what an HCC code is in clinical documentat",
+    "t": 0.52,
+    "pps": 419.3,
+    "draft_acc": [
+     123,
+     221
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 513
+   },
+   {
+    "prompt": "Write a one-paragraph summary of why early ambulat",
+    "t": 0.51,
+    "pps": 413.7,
+    "draft_acc": [
+     124,
+     227
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 398
+   },
+   {
+    "prompt": "List three differential diagnoses for acute dyspne",
+    "t": 0.82,
+    "pps": 255.4,
+    "draft_acc": [
+     134,
+     219
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 484
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"schedule_lab\", \"ar",
+    "t": 0.33,
+    "pps": 546.4,
+    "draft_acc": [
+     110,
+     152
+    ],
+    "out_tokens": 160,
+    "json_ok": true,
+    "chars": 133
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"flag_interaction\",",
+    "t": 0.27,
+    "pps": 560.0,
+    "draft_acc": [
+     95,
+     133
+    ],
+    "out_tokens": 134,
+    "json_ok": true,
+    "chars": 117
+   },
+   {
+    "prompt": "Return ONLY JSON: {\"function\": \"dose_adjust\", \"arg",
+    "t": 0.09,
+    "pps": 759.7,
+    "draft_acc": [
+     38,
+     47
+    ],
+    "out_tokens": 49,
+    "json_ok": true,
+    "chars": 122
+   },
+   {
+    "prompt": "Summarize this rounds note in 3 bullet points: 'Da",
+    "t": 0.41,
+    "pps": 533.1,
+    "draft_acc": [
+     144,
+     218
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 372
+   },
+   {
+    "prompt": "The patient has a single elevated troponin with no",
+    "t": 0.5,
+    "pps": 424.7,
+    "draft_acc": [
+     117,
+     181
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 472
+   },
+   {
+    "prompt": "A patient on warfarin needs urgent surgery. Outlin",
+    "t": 0.55,
+    "pps": 394.0,
+    "draft_acc": [
+     106,
+     190
+    ],
+    "out_tokens": 200,
+    "json_ok": null,
+    "chars": 350
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "ablit": {
+  "json_ok": 23,
+  "n": 25,
+  "pct": 92.0,
+  "median_out_tokens": 261
+ },
+ "derisked": {
+  "json_ok": 25,
+  "n": 25,
+  "pct": 100.0,
+  "median_out_tokens": 139
+ }
+}
