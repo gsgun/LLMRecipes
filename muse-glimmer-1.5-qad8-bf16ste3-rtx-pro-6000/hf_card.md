@@ -1,6 +1,7 @@
 ---
 license: apache-2.0
 base_model: Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED
+base_model_relation: quantized
 library_name: basalt
 tags:
 - muse-glimmer
