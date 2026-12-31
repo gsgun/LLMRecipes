@@ -43,7 +43,7 @@ drafting (`--spec 16`) and vision.
 | Context | 1,048,576-token pack / 393,216 served |
 | KV | FP8 (`--kv int8`), pool 2,621,440 tokens elastic |
 | GPU placement | 16.3 GiB weights placed on GPU; KV pool 18.21 GiB held from start, elastic to 33.26 GiB (4,718,592 positions @6.9 KiB) |
-| Engine | Basalt fork (v0.11.0 basis, `ae680fc` P1; resident binary md5 `0d1aeb19…`). The v0.12.0 rebase (`basalt-src-qad8-v012`, `03fb4703`) bench-tested but was **rolled back** for an output-quality regression. Stock v0.11.0/v0.12.0 release binaries cannot load this pack. |
+| Engine | Basalt fork of **v0.12.0** (`basalt-src-qad8-v012`, HEAD `ec4de553`, md5 `0131d032…`) — qad8 hot-grid FP4 path, P0 spec-taper, P1 fused SwiGLU+NVFP4 quantize. Stock v0.11.0/v0.12.0 release binaries cannot load this pack. |
 
 ## Quality gate (n=4136-prompt harness, vs STE fp16 reference)
 
@@ -60,7 +60,7 @@ drafting (`--spec 16`) and vision.
 | + P0 spec-taper OFF `e8ad414` | 14 689 | 197.1 | 55.5 / 545.8 | 0.158 |
 | + P0 spec-taper ON `e8ad414` | 14 778 | **210.9** | 56.6 / 580.3 | 0.135 |
 | + P1 fused SwiGLU+FP4 `ae680fc` | 15 391 / 15 011 (2 legs) | 205.8 / 192.9 | 40.7 / 427.8, 64.0 / 645.9 | 0.127 / 0.131 |
-| v0.12.0 rebase `03fb4703` (rolled back — output regression) | 16 531.7 | 326.6 | 83.8 / 739.8 | 0.298 |
+| **v0.12.0 rebase `ec4de553`** (fixed, promoted) | **16 017.8** | **211.4** | **63.3 / 580.1** | **0.131** |
 
 - **P0 batch-aware spec taper** (on by default): 1–2 slots keep the full 16
   draft window, 3–7 cap at 6, ≥8 run one row a slot. C1 +6.8% vs baseline.
