@@ -7,10 +7,13 @@
   "pack_type": "QAD8-BF16STE3 dual-section Basalt pack: E4M3 BF16 masters retained + FP4 (E2M1 + block scales) decode cache, STE rounding (strict-> ties, divide-by-2 exponent scaling)",
   "converter": "Basalt fork basalt-src-qad8, --qad8 dual-section converter",
   "engine": {
-    "fork": "basalt-src-qad8",
+    "fork": "basalt-src-qad8-v012",
+    "base": "Basalt v0.12.0 (09a63c28)",
     "commits": [
-      "e8ad414 (P0 spec-taper)",
-      "ae680fc (P1 fused SwiGLU+NVFP4 quantize, bitwise parity)"
+      "0144f2a0 (converter --qad8)",
+      "bc240435 (load path)",
+      "bda8084e (product_ns/swiglu_quantize)",
+      "03fb4703 (load_vocab qad8-hot)"
     ]
   },
   "target": "1x NVIDIA RTX PRO 6000 Blackwell (sm_120), Windows 11 / WSL2",

@@ -10,7 +10,7 @@ in the pack; FP4 caches are hot-grid-only with per-`Mat` MXFP8 dispatch.
 |---|---|
 | Source checkpoint | `Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED` (BF16 masters retained in pack) |
 | Converter | Basalt fork `basalt-src-qad8` — `--qad8` dual-section converter (E4M3 master + FP4 decode cache, E2M1 + block scales). E2M1 rounding is bit-exact STE (strict-`>` ties, divide-by-2 exponent scaling); ties-even+reciprocal measured 6.5× the KLD. |
-| Engine | Basalt fork — P0 spec-taper `e8ad414`, P1 fused SwiGLU+NVFP4 quantize `ae680fc` (bitwise-identical to two-step). Stock v0.11.0 release binary cannot load this pack. |
+| Engine | Basalt **v0.12.0** fork — HEAD `03fb4703` (converted from the v0.11 fork line `e8ad414`/`ae680fc`). Stock v0.11.0/v0.12.0 release binaries cannot load this pack. |
 | Target | 1× NVIDIA RTX PRO 6000 Blackwell (`sm_120`), Windows 11 / WSL2 |
 | Serve flags | `--spec 16`, `--vision dynamic`, `--kv int8` (FP8 KV), `--kv-pool 2621440` |
 | Pack size | 48.0 GB |

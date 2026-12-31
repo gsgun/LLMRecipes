@@ -19,7 +19,7 @@ HOST="${HOST:-0.0.0.0}"
 #   KV_POOL=131072 (0.91 GiB) |  KV_POOL=2621440 (18.21 GiB, prod default)
 # Size it to your GPU with: ./scripts/size-kv-pool.sh [gpu]
 
-# The QAD8 hot-grid FP4 caches need the FORK binary, not the v0.11.0 release
+# The QAD8 hot-grid FP4 caches need the FORK binary, not a stock release
 # (the release engine lacks the qad8 pack path and fails at load).
 FORK="${FORK_DIR:-$HOME/basalt-src-qad8}"
 ENGINE="${ENGINE:-$FORK/bin/basalt}"

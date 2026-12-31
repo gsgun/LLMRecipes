@@ -89,8 +89,8 @@ git clone https://huggingface.co/gsgun/Muse-Glimmer-1.5-30B-DERISKED-QAD8-BF16ST
 
 Production runs as the systemd user unit `basalt-muse-glimmer`
 (`ExecStart` in `AGENT-BUILD-NOTES.md`). The fork binary is required: the
-stock v0.11.0 release engine lacks the qad8 hot-grid pack path and fails at
-load. `--python <venv>/bin/python3` must be the LAST argument.
+stock release engine (v0.11.0 and v0.12.0 alike) lacks the qad8 hot-grid pack
+path and fails at load. `--python <venv>/bin/python3` must be the LAST argument.
 
 ## KV pool sizing (different GPU, different pool)
 

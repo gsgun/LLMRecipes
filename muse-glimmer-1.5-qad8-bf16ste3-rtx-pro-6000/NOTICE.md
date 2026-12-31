@@ -9,9 +9,9 @@ MiaAI-Lab `Muse-Glimmer-1.5-DGX-Spark` recipe documentation informed the
 deployment shape; no upstream recipe code is redistributed here.
 
 ## Serving stack
-Basalt engine — this build is a fork (`basalt-src-qad8`) of the Basalt v0.11.0
-tree carrying the QAD8 pack path, the batch-aware spec taper (P0) and the fused
-SwiGLU+NVFP4 quantize epilogue (P1). See the Basalt repository's
+Basalt engine — this build is a fork (`basalt-src-qad8-v012`) of the Basalt
+v0.12.0 tree carrying the QAD8 pack path, the batch-aware spec taper (P0) and
+the fused SwiGLU+NVFP4 quantize epilogue (P1). See the Basalt repository's
 license/attributions in the upstream release; fork deltas are Apache-2.0.
 
 ## Tokenizer / config
