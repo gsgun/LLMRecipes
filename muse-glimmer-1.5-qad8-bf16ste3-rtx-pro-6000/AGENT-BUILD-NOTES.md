@@ -10,15 +10,15 @@ machine contract and every gate hit on the way.
   the Windows portproxy, and from the fleet via `ssh orion 'wsl bash -c ...'`.
 - GPU: NVIDIA RTX PRO 6000 Blackwell Workstation 96 GiB, `sm_120`, 188 SM,
   driver 621.14. Compile `-DBASALT_CUDA_CC=120`.
-- Engine: **fork** `~/basalt-src-qad8-v012` (Basalt **v0.12.0** tree + qad8
-  deltas), binary installed at `~/basalt-src-qad8/bin/basalt` (copy of
-  `basalt-src-qad8-v012/bin/basalt`, md5 `53a8e20c7be0707ff26cb7d4ca43f26b`).
-  Fork line: `09a63c28` (upstream v0.12.0) -> `0144f2a0` (converter `--qad8`)
-  -> `bc240435` (load path) -> `bda8084e` (kernels, product_ns/swiglu_quantize)
-  -> `03fb4703` (`load_vocab` qad8-hot fix).
-  Rollbacks kept: `bin/basalt-p1` (v0.11 P1 `ae680fc`, md5
-  `0d1aeb19710cc8f2ecfefe25f379d13a`) and `bin/basalt-p0` (`e8ad414`, md5
-  `c65b0bfae18c83cc4ef2d8871daf3759`).
+- Engine: **fork** `~/basalt-src-qad8` (Basalt v0.11.0 tree + qad8 deltas),
+  binary `~/basalt-src-qad8/bin/basalt` (v0.11 P1 `ae680fc`, md5
+  `0d1aeb19710cc8f2ecfefe25f379d13a`). Fork line: `e3f5ce4` (qad8 hot-grid load
+  path) -> `e8ad414` (P0 spec-taper) -> `ae680fc` (P1 fused swiglu_quantize) ->
+  `e5d67c1`.
+  A v0.12.0 rebase exists (`~/basalt-src-qad8-v012`, HEAD `03fb4703`, md5
+  `53a8e20c…`) but was **rolled back** for an output-quality regression
+  (product_ns/w_tiles + profile slips). Rollback `bin/basalt-p0` (`e8ad414`,
+  md5 `c65b0bfae18c83cc4ef2d8871daf3759`).
 - Runtime venv: `~/basalt-v0.11.0/basalt-v0.11.0-linux-x64/.venv` — passed as
   `--python .../bin/python3` and it MUST be the last argument.
 - Pack: `~/models/basalt/Muse-Glimmer-1.5-30D-DERISKED-QAD8-BF16STE3.basalt`
