@@ -120,3 +120,27 @@ tuning — the pool alone doesn't cap how much a single request can hold.
 - `LICENSE` / `NOTICE.md` — Apache-2.0; Blackfrost-Research + Basalt attributions
 
 by GSGun — QAD8-BF16STE3 re-encode of Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED (Apache-2.0) · Basalt fork
+
+
+## v0.12 Engine (2026-12-31)
+
+**Engine commits:** `570c1a55` (hot-grid-only qad8 load, blk.N. selective MXFP8, per-mat decode & mx8_bufs) + `48948540` (adds optional static input_scale support in prompt.cpp; parity PASS, not yet in a shipped pack).
+
+**Measured results (orion, RTX PRO 6000 Blackwell 96 GiB, sm_120):**
+
+| Metric | Value |
+|---|---|
+| Hot-grid-only weights | 16.3 GiB (−25.5 GiB VRAM vs 41.8 GiB full) |
+| Cold load | 140s (co-resident with MedGemma) |
+| Pack S4 KLD / top-1 | 0.01916 / 0.9265 (n=4136) |
+| C1 tok/s | 210.4 (+6.5%) |
+| 4k prefill tok/s | 15758.3 (+8.9%) |
+| C12 agg tok/s | 477.5 |
+| DFlash tau | 0.541 |
+| FP4 hot-grid vs MXFP8 masters seq-KLD | 0.00896 |
+| kv int8 vs fp16 | 0.00141 (keep int8) |
+| Selective MXFP8 (blk.4.,blk.6.) | WORSE at 0.01380 |
+
+**Deploy:** `git clone` the LLMRecipes repo; see `AGENT-BUILD-NOTES.md` for the v0.12.0 fork build.
+
+**Pending:** 300-step STE LoRA-QAT (`ste4`) training on orion in progress (~00:15 PST); will produce a future pack revision.
