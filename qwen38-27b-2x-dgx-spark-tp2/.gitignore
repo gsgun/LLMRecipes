@@ -1,8 +1,0 @@
-.work/
-.env
-__pycache__/
-tools/
-docs/
-*.bak*
-*.o
-build/
